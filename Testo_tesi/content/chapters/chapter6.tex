@@ -451,15 +451,40 @@ Valutato anche quest'ultimo aspetto, è possibile procedere con la comparazione 
 
 \section{Analisi al variare della dimensionalità}
 
-Al fine di esplorare ulteriori possibilità di miglioramento delle prestazioni del modello, si rende necessario prendere in considerazione variazioni più sostanziali della sua architettura e, in particolare, della sua dimensionalità. Tipicamente, infatti, un aumento del numero di neuroni degli hidden layer, del numero di fully connected layers o di entrambi, può contribuire ad accrescere la capacità rappresentativa del modello, favorendo l'apprendimento di relazioni complesse a partire dai dati. Nello specifico, quindi, per ogni loss function esaminata nel precedente paragrafo, sono state definite sette configurazioni uniche, in aggiunta a quella già valutata, basate sull'utilizzo di valori di hidden\_size pari a 50, 150 e 300 e sull'implementazione di tre o quattro fully connected layers. Data la particolare struttura della NavNet, caratterizzata dalla presenza di due rami capaci di lavorare in parallelo, inoltre, si è scelto di valutare le prestazioni di ogni versione definita con l'utilizzo di un ramo aggiuntivo, associato alle sole grandezze di riferimento quali motori e velocità. Si arriva così a 16 versioni del modello per ogni loss function, identificate tramite una precisa codifica a 3 numeri, del tipo \textbf{vX.Y.Z}; nel dettaglio, il primo valore rappresenta la loss function utilizzata, coerentemente a quanto fatto nel precedente paragrafo, il secondo il numero di rami impiegato e il terzo la specifica combinazione dei parametri direttamente legati alla dimensionalità. All'interno della \emph{Tabella} \ref{tab:nomenclatura} è possibile trovare un riassunto di quanto detto, con un'indicazione numerica dell'effettiva dimensionalità del modello $N$, rappresentativa del numero di pesi e bias della rete. Questo valore, in particolare, è stato calcolato valutando per ogni configurazione il numero di parametri legati ad ogni layer, secondo le seguenti relazioni:
+Al fine di esplorare ulteriori possibilità di miglioramento delle prestazioni del modello, si rende necessario prendere in considerazione variazioni più sostanziali della sua architettura e, in particolare, della sua dimensionalità. Tipicamente, infatti, un aumento del numero di neuroni degli hidden layer, del numero di fully connected layers o di entrambi, può contribuire ad accrescere la capacità rappresentativa del modello, favorendo l'apprendimento di relazioni complesse a partire dai dati. Nello specifico, per ogni loss function esaminata nel precedente paragrafo, sono state definite sette configurazioni uniche, in aggiunta a quella già valutata, incentrate sia su variazioni dei singoli parametri, con hidden\_size ($h$) pari a 50, 150 e 300 e l'uso di uno o due fully connected layers aggiuntivi, sia su combinazioni degli stessi. Inoltre, data la particolare struttura della NavNet, caratterizzata dalla presenza di due rami capaci di lavorare in parallelo, si è scelto di valutare le prestazioni di ognuna di queste versioni anche su una variante dell'architettura orginaria, dotata di un ramo aggiuntivo incaricato di elaborare le sole grandezze di riferimento, legate a motori e velocità. Si arriva così a 16 versioni del modello per ogni loss function, identificate tramite una precisa codifica a 3 numeri, nella forma \textbf{vX.Y.Z}. Più nel dettaglio, il primo valore rappresenta la loss function utilizzata, coerentemente con la nomenclatura presentata nel precedente paragrafo, il secondo indica il numero di rami su cui si basa la struttura generale, mentre il terzo rappresenta la specifica combinazione di hidden\_size e numero di fully connected layers usata per la configurazione. All'interno della \emph{Tabella} \ref{tab:nomenclatura} è fornita una panoramica delle configurazioni testate, oltre ad un'indicazione sull'effettivo numero di parametri ($N$) associati ad ognuna. Questo valore, rappresentativo del numero di pesi e bias dell'intera rete, è stato calcolato mediante una somma del numero di parametri caratteristici di ogni layer presente, valutati separatamente come di seguito descritto:
+
+    \begin{itemize}
+
+        \item \textit{LSTM}: la dimensionalità di un singolo blocco LSTM dipende direttamente dalla sua struttura e dal principio di funzionamento, già introdotti nel Capitolo 2. Ai fini di questa analisi, tuttavia, è sufficiente considerare la sequenza di elaborazione, che porta, infine, alla produzione del vettore di output, basata su 3 gate posti in successione e la definizione del cosiddetto stato candidato. Per ognuno di questi, il vettore di hidden\_size elementi risultante è costruito a partire dall'analisi del vettore delle grandezze di input, di $N_{\text{data}}$ elementi, e dallo stato nascosto passato, di $h$ elementi. Il numero totale di pesi per ogni gate, pertanto, dipende proprio dalla somma delle dimensioni caratteristiche di quest'ultimi, ovviamente moltiplicandole per la hidden\_size stessa. A questi occorre, poi, aggiungere i bias, racchiusi per ogni gate in due vettori da $h$ elementi ciasuno, giungendo alla seguente formulazione:
+        
+            \begin{equation}
+                N_{\text{LSTM}} = 4 * (N_{\text{data}}*h + h^{2} + 2*h)
+                \label{eq:LSTM_size}
+            \end{equation}
+
+        \item \textit{SAM}: molto più immediato, invece, è il calcolo dei parametri associati al Simplified Attention Mechanism. Essendo questo un singolo layer con il compito di elaborare un vettore di hidden\_size elementi per ogni istante di aggiornamento delle grandezze di input del modello, infatti, sono necessari unicamente $h$ pesi e un bias, ottenendo la seguente relazione matematica:
+        
+            \begin{equation}
+                N_{\text{SAM}} = h + 1
+                \label{eq:SAM_size}
+            \end{equation}
+
+        \item \textit{FC layers}: l'ultimo elemento del modello si rivela essere anche il più articolato. Sebbene la stima dei parametri di un singolo layer sia immediata, essendo questo basato su una semplice funzione lineare seguita da una funzione di attivazione, la variabilità del numero di layer e, di conseguenza, del numero di neuroni di ciascuno di essi ne complica la generalizzazione matematica. Per ogni layer, quindi, il numero di parametri dipendono dalla dimensione del vettore in ingresso $n_{i-1}$ e del vettore in uscita $n_{i}$, corrispondente anche al numero di neuroni del layer:
+        
+            \begin{equation}
+                N_{\text{FCL, i}} = n_{i} * (n_{i-1} + 1)
+                \label{eq:FC_size}
+            \end{equation}
+        
+    \end{itemize}
+
+Sommando, dunque, i termini descritti, valutando opportunamente il numero di grandezze di input per ogni ramo e le dimensioni iniziale e finale di ogni FC layer, legate al numero di layer stesso e al numero di rami complessivi, è possibile definire una relazione per la stima della dimensionalità complessiva:
 
     \begin{equation}
-        \begin{cases}
-            N_{\text{LSTM}} = 4 * (N_{\text{data}}*h + h^{2} + 2*h) \\
-            N_{\text{SAM}} = h + 1 \\
-            N_{\text{FC}} = 1
-        \end{cases}
+        N_{\text{modello}} = \sum_{N_{\text{rami}}} (N_{\text{LSTM}} + N_{\text{SAM}}) + N_{\text{FC}}
+        \label{eq:model_size}
     \end{equation}
+
 
     \begingroup
         \footnotesize
@@ -504,7 +529,9 @@ Al fine di esplorare ulteriori possibilità di miglioramento delle prestazioni d
         \end{xltabular}
     \endgroup
 
-Al termine della campagna di addestramente delle varie versione della rete neurale, si sono ottenuti i risultati numerici riportati in \emph{Tabella} xx, mentre la rappresentazione grafica è realizzata in \emph{Figura} yy.  
+Definita la metodologia seguita e conclusa la campagna di addestramento delle varie versioni della rete neurale, è possibile procedere concretamente alla discussione dei risultati ottenuti, raccolti all'interno della \emph{Tabella} yy. Rappresentazioni visive del comportamento delle metriche di valutazione globale sono, poi, incluse nelle \emph{Figure} xxxxxx, sia dal punto di vista di un classico box plot che da quello di uno scatter plot. 
+
+Da un'analisi complessiva dei dati si osserva tendenzialmente un peggioramento delle prestazioni rispetto alle rispettive versioni base. Occorre, tuttavia, precisare che tale comportamento è valido solo a carattere globale, dal momento che spesso analizzando singolarmente le missioni di validazione e di test il miglioramento è evidente. 
 
     \begin{figure}[!htb]
 
@@ -527,6 +554,8 @@ Al termine della campagna di addestramente delle varie versione della rete neura
         \label{fig:bp_rp_sp_data1}
                 
     \end{figure}
+
+
 
 
 
