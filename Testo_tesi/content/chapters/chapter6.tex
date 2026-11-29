@@ -529,31 +529,9 @@ Sommando, dunque, i termini descritti, valutando opportunamente il numero di gra
         \end{xltabular}
     \endgroup
 
-Definita la metodologia seguita e conclusa la campagna di addestramento delle varie versioni della rete neurale, è possibile procedere concretamente alla discussione dei risultati ottenuti, raccolti all'interno della \emph{Tabella} yy. Rappresentazioni visive del comportamento delle metriche di valutazione globale sono, poi, incluse nelle \emph{Figure} xxxxxx, sia dal punto di vista di un classico box plot che da quello di uno scatter plot. 
+Definita la metodologia seguita e conclusa la campagna di addestramento delle varie versioni della rete neurale, è possibile procedere concretamente alla discussione dei risultati ottenuti, riportati in \ref{sec:appendix_results} all'interno delle \emph{Tabelle} \ref{tab:validation_results}, \ref{tab:test_results} e \ref{tab:global_results}, rappresentative rispettivamente delle sole missioni di validazione, delle sole missioni di test e dell'unione di entrambe. Per ogni loss function considerata, inoltre, si sono realizzati un box plot e uno scatter plot, al fine di mostrare più chiaramente le distribuzioni dei valori di RMSE caratteristiche di ogni versione e di rendere più immediato il confronto.
 
-Da un'analisi complessiva dei dati si osserva tendenzialmente un peggioramento delle prestazioni rispetto alle rispettive versioni base. Occorre, tuttavia, precisare che tale comportamento è valido solo a carattere globale, dal momento che spesso analizzando singolarmente le missioni di validazione e di test il miglioramento è evidente. 
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.5\linewidth]{./images/Risultati/v1/v1.1/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/v1/v1.2/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.50\linewidth]{./images/Risultati/v2/v2.1/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/v2/v2.2/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data1}
-                
-    \end{figure}
+La prima famiglia di configurazioni presa in esame è, naturalmente, quella basata sulla L2 Loss, più vicina all'architettura originaria. Dall'analisi dei dati relativi alla totalità delle missioni di valutazione, contrariamente a quanto ci si sarebbe potuto aspettare, l'incremento della dimensionalità del modello non apporta miglioramenti consistenti né in termini di media né di mediana dell'RMSE, sebbene tendenzialmente diminuisca l'errore associato al 90° percentile, indice di una maggiore robustezza della regressione. Un'eccezione a quanto discusso, si può individuare nella versione v1.2.6, caratterizzata da una riduzione del valor medio di RMSE di circa 0.25 metri e da una distribuzione dell'errore più contenuta, a fronte di un incremento irrisorio del valore di mediana, pari a solo 0.04 metri, rispetto alla v1.1.0. Questa mancanza di vantaggi legati alla maggiore dimensionalità del modello si osserva anche in merito ai due sottogruppi di missioni legati a validazione e test, sebbene per queste ultime i soli valori di mediana risultano essere inferiori rispetto alla configurazione originaria. Alcune considerazioni degne di nota emergono, invece, dal confronto, a pari configurazione, tra l'architettura a due e a tre rami. Nello specifico, sia per le missioni di validazione che per quelle di test si assiste ad un miglioramento dei valori di mediana (in 5/8 coppie per validazione e 7/8 per test) e del 90° percentile (in 6 coppie per test e 8 su 8 per validazione), segnale di una maggiore robustezza e accuratezza del modello. Estendendo il confronto alla totalità delle missioni, si osservano sostanzialmente le medesime tendenze (in 5/8 coppie miglioramento di mediana e P90), con l'aggiunta di una riduzione del valore medio di RMSE, per 6 coppie su 8. 
 
     \begin{figure}[!htb]
 
@@ -561,8 +539,8 @@ Da un'analisi complessiva dei dati si osserva tendenzialmente un peggioramento d
 
         \includegraphics[width=0.8\linewidth]{./images/Risultati/v1/v1/Box_plot/RMSE_tot_boxplot_total_missions.pdf}
 
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data1}
+        \caption{Box plot delle configurazioni appartenenti a v1}
+        \label{fig:bp_v1}
                 
     \end{figure}
 
@@ -572,10 +550,121 @@ Da un'analisi complessiva dei dati si osserva tendenzialmente un peggioramento d
 
         \includegraphics[width=1\linewidth]{images/Risultati/v1/v1/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}
 
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data1}
+        \caption{Strip plot delle configurazioni appartenenti a v1}
+        \label{fig:sp_v1}
                 
     \end{figure}
+
+Per quanto riguarda le configurazioni basate su una L1 Loss, si osservano generalmente prestazioni comparabili rispetto alla v1, sebbene alcune delle tendenze evidenziate non siano qui così nette. Il miglioramento di media, mediana e 90° percentile dovuto all'aumento del numero di rami della struttura a pari configurazione, infatti, è osservabile in un minor numero di casi a livello globale, rispettivamente 3, 5 e 7 coppie su 8. La medesima tendenza si ripresenta anche per le missioni di validazione e test valutate separatamente. Allo stesso tempo, tuttavia, risulta più consistente il miglioramento delle metriche di valutazione con l'aumento della dimensionalità del modello. Più nel dettaglio, tre configurazioni spiccano su tutte in termini di riduzione del valore di mediana rispetto alla versione di riferimento v2.1.0, ovvero v2.1.5 (-0.25 metri), v2.1.6 (-0.23 metri) e v2.2.5 (-0.33 metri), nonostante tale miglioramento non coinvolga le altre metriche. La v2.1.5 e la v2.2.5, in particolare, presentano dei valori medi più alti di 1.45 metri e 0.40 metri rispetto al riferimento, principalmente a causa del maggior valore assoluto degli outlier presenti nelle missioni di test. Questa conclusione è corroborata anche da quanto mostrato in \emph{Figura} \ref{fig:sp_v2}, in cui le missioni caratterizzate da un RMSE superiore ai 60 metri aumentano rispetto alla v2.1.0. Comportamenti più bilanciati si osservano, invece, per la v2.2.4, che mostra un miglioramento di 0.16 metri per la sola mediana, e la v2.2.6, caratterizzata da una riduzione del valore di media di 0.5 metri. Entrambe queste configurazioni, poi, dimostrano una maggiore robustezza e accuratezza rispetto al riferimento, dato anche il più basso valore del 90° percentile. 
+
+    \begin{figure}[!htb]
+
+        \centering
+
+        \includegraphics[width=0.8\linewidth]{./images/Risultati/v2/v2/Box_plot/RMSE_tot_boxplot_total_missions.pdf}
+
+        \caption{Box plot delle configurazioni appartenenti a v2}
+        \label{fig:bp_v2}
+                
+    \end{figure}
+
+    \begin{figure}[!htb]
+
+        \centering
+
+        \includegraphics[width=1\linewidth]{images/Risultati/v2/v2/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}
+
+        \caption{Strip plot delle configurazioni appartenenti a v2}
+        \label{fig:sp_v2}
+                
+    \end{figure}
+
+Un comportamento molto differente emerge, invece, per le configurazioni basate sulla LogCosh Loss, in cui solamente la v3.2.4 migliora dal punto di vista di tutte le metriche rispetto alla v3.1.0, sebbene in confronto a quest'ultima una riduzione del 90° percentile sia presente per la quasi totalità delle versioni considerate. Complessivamente, quindi, l'aumento della dimensionalità del modello ne incrementa la robustezza ma non l'accuratezza. Inoltre, non si evidenziano più comportamenti di carattere globale in merito all'uso di due o tre rami, con un miglioramento effettivo registrato solamente per le coppie v3.2.1/v3.1.1, v3.2.4/v3.1.4 e v3.2.7/v3.1.7. Ad ogni modo, è necessario evidenziare che, dal punto di vista prestazione, la v3.2.4 risulta essere la migliore anche in relazione alle versioni già valutate.  
+
+    \begin{figure}[!htb]
+
+        \centering
+
+        \includegraphics[width=0.8\linewidth]{./images/Risultati/v3/v3/Box_plot/RMSE_tot_boxplot_total_missions.pdf}
+
+        \caption{Box plot delle configurazioni appartenenti a v3}
+        \label{fig:bp_v3}
+                
+    \end{figure}
+
+    \begin{figure}[!htb]
+
+        \centering
+
+        \includegraphics[width=1\linewidth]{images/Risultati/v3/v3/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}
+
+        \caption{Strip plot delle configurazioni appartenenti a v3}
+        \label{fig:sp_v3}
+                
+    \end{figure}
+
+L'ultima classe di configurazioni presa in esame è proprio quella legata alla Lp Norm Loss, che già nella sua versione di base, la v4.1.0, fornisce le migliori prestazioni assolute rispetto a tutte quelle finora valutate. Analogamente alle versioni appartenenti alle famiglie v1 e v2, torna ad essere evidente una tendenza di miglioramento globale in termini di media, per tutte le coppie, e 90° percentile, per 7 coppie su 8, grazie all'aggiunta di un ramo alla rete neurale. Prendendo in considerazione solo le missioni di test, inoltre, anche la mediana mostra la medesima tendenza, con un miglioramento per 6 coppie su 8. Dal punto di vista della dimensionalità, invece, non si osserva un effetivo miglioramento prestazionale a carattere globale, con tendenze opposte per media e mediana, a differenza del 90° percentile che decresce con costanza, anche considerando le missioni di validazione e test separatamente. In generale, quindi, si può dire che le versioni basate su questa specifica loss function sono tutte molto vicine a livello prestazionale, indice di una buona stabilità conferita al modello proprio dalla loss function impiegata, con un livello di robustezza accresciuto dalla maggiore dimensione dello stesso. Infine, si evidenzia che la v4.2.7 effettivamente migliori sotto tutti gli aspetti rispetto alla versione di riferimento, nello specifico di 0.6 metri per la media e 0.06 metri per la mediana. Tuttavia, questo guadagno prestazionale non giustifica l'enorme disparità di parametri del modello tra le due versioni e, pertanto, la versione selezionata al termine di questo processo di valutazione corrisponde proprio alla v4.1.0.
+
+% Integrare nel discorso anche il fatto che in tutte le versioni il 90° percentile è più basso del valore della media
+
+    \begin{figure}[!htb]
+
+        \centering
+
+        \includegraphics[width=0.8\linewidth]{./images/Risultati/v4/v4/Box_plot/RMSE_tot_boxplot_total_missions.pdf}
+
+        \caption{Box plot delle configurazioni appartenenti a v4}
+        \label{fig:bp_v4}
+                
+    \end{figure}
+
+    \begin{figure}[!htb]
+
+        \centering
+
+        \includegraphics[width=1\linewidth]{images/Risultati/v4/v4/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}
+
+        \caption{Strip plot delle configurazioni appartenenti a v4}
+        \label{fig:sp_v4}
+                
+    \end{figure}
+
+
+
+
+
+
+Considerando congiuntamente le 64 configurazioni, il fattore più incisivo risulta la loss function. A parità di architettura, sulla totalità delle missioni la Lp Norm Loss ottiene il miglior 90° percentile in tutti i 16 confronti, la miglior mediana in 14 e la miglior media in 13. In test fornisce sempre la mediana migliore, mentre sul 90° percentile nessuna loss prevale. Il passaggio da due a tre rami riduce il 90° percentile globale in 25 confronti su 32 e, in test, sia la mediana sia il 90° percentile in 24, con effetti meno netti sulle altre metriche. L'aumento della dimensionalità rispetto alla base di ciascuna famiglia migliora il 90° percentile globale in 47 casi su 60 e la mediana in test in 41, ma il valore medio globale solo in 11. Resta infine un marcato divario tra validazione e test, indice di una limitata capacità di generalizzazione che le variazioni architetturali considerate non risolvono.
+
+
+\section{Analisi dettagliata v4.1.0}
+
+Volendo esaminare nello specifico il comportamento della configurazione prescelta al termine dell'analisi comparativa effettuata, si propongono nel seguito dei grafici rappresentativi dell'errore esistente tra la traiettoria ottenuta tramite sommatoria degli spostamenti stimati dalla rete neurale e quella generata sulla base delle informazioni GNSS. Per ognuna, inoltre, si rappresenta anche l'evoluzione dell'errore per ogni secondo, in modo tale da poterne valutare nel dettaglio come si arriva al valore finale. 
+
+    \begin{figure}[!htb]
+
+        \centering
+
+        \subfloat[Box plot]{%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/v4/v4.2/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
+                }\\
+        \subfloat[Range plot]{%
+                \includegraphics[width=0.50\linewidth]{images/Risultati/v4/v4.2/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
+                }\hfill
+        \subfloat[Scatter plot]{%
+                \includegraphics[width=0.49\linewidth]{images/Risultati/v4/v4.2/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
+                }\\
+
+        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
+        \label{fig:trajectories_0}
+                
+    \end{figure}
+
+
+
+
+
+
 
 
 
@@ -588,162 +677,7 @@ Da un'analisi complessiva dei dati si osserva tendenzialmente un peggioramento d
 %Per esplorare la possibile esistenza di ulteriori margini di miglioramento oltre a que
 
 
-%L'analisi finora svolta ha consentito di valutare le prestazioni della struttura base della rete neurale, passando per la definizione dei valori ottimali degli iperparametri e della migliore combinazione di grandezze su cui costruire il dataset. Esaminando i risultati prodotti, inoltre, sono stati evidenziati alcuni comportamenti peculiari, legati prevalentemente ad alcune missioni difficilmente elaborabili dal modello. Si vuole, ora, svolgere un diverso tipo di analisi, incentrato sulla valutazione della risposta della rete neurale a modifiche della sua dimensionalità. Nello specifico, per ogni loss function introdotta, si valutano 14 architetture, suddivise in due macrogruppi da sette configurazioni uniche. Oltre ai valori della configurazione base, si considerano, infatti, tre possibili valori di hidden size, 50, 150 e 200, e due possibili espansioni della rete, aggiungendo uno o due fully connected layers ai due già presenti. N  
-
-
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=1\linewidth]{./images/Risultati/v1/v1.1/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.50\linewidth]{images/Risultati/v1/v1.1/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{images/Risultati/v1/v1.1/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data1}
-                
-    \end{figure}
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.7\linewidth]{./images/Risultati/v2/v2.1/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.50\linewidth]{images/Risultati/v2/v2.1/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{images/Risultati/v2/v2.1/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data3}
-                
-    \end{figure}
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.7\linewidth]{./images/Risultati/v3/v3.1/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.50\linewidth]{images/Risultati/v3/v3.1/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{images/Risultati/v3/v3.1/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data5}
-                
-    \end{figure}
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.7\linewidth]{./images/Risultati/v4/v4.1/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.50\linewidth]{images/Risultati/v4/v4.1/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{images/Risultati/v4/v4.1/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data7}
-                
-    \end{figure}
-
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.7\linewidth]{./images/Risultati/v1/v1.2/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.50\linewidth]{images/Risultati/v1/v1.2/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{images/Risultati/v1/v1.2/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data2}
-
-    \end{figure}
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.7\linewidth]{./images/Risultati/v2/v2.2/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.50\linewidth]{images/Risultati/v2/v2.2/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{images/Risultati/v2/v2.2/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data4}
-                
-    \end{figure}
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.7\linewidth]{./images/Risultati/v3/v3.2/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.50\linewidth]{images/Risultati/v3/v3.2/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{images/Risultati/v3/v3.2/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data6}
-                
-    \end{figure}
-
-    \begin{figure}[!htb]
-
-        \centering
-
-        \subfloat[Box plot]{%
-                \includegraphics[width=0.7\linewidth]{./images/Risultati/v4/v4.2/Box_plot/RMSE_tot_boxplot_total_missions.pdf}%
-                }\\
-        \subfloat[Range plot]{%
-                \includegraphics[width=0.50\linewidth]{images/Risultati/v4/v4.2/Range_plot/RMSE_tot_rangeplot_total_missions.pdf}%
-                }\hfill
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{images/Risultati/v4/v4.2/Strip_plot/RMSE_tot_stripplot_total_missions.pdf}%
-                }\\
-
-        \caption{Grafici di valutazione delle metriche globali al variare delle features del dataset}
-        \label{fig:bp_rp_sp_data8}
-                
-    \end{figure}
+%L'analisi finora svolta ha consentito di valutare le prestazioni della struttura base della rete neurale, passando per la definizione dei valori ottimali degli iperparametri e della migliore combinazione di grandezze su cui costruire il dataset. Esaminando i risultati prodotti, inoltre, sono stati evidenziati alcuni comportamenti peculiari, legati prevalentemente ad alcune missioni difficilmente elaborabili dal modello. Si vuole, ora, svolgere un diverso tipo di analisi, incentrato sulla valutazione della risposta della rete neurale a modifiche della sua dimensionalità. Nello specifico, per ogni loss function introdotta, si valutano 14 architetture, suddivise in due macrogruppi da sette configurazioni uniche. Oltre ai valori della configurazione base, si considerano, infatti, tre possibili valori di hidden size, 50, 150 e 200, e due possibili espansioni della rete, aggiungendo uno o due fully connected layers ai due già presenti. 
 
 
 
