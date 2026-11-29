@@ -3,11 +3,19 @@
 
 % Discutere di possibili miglioramenti futuri --> test su drone reale --> inserimento di altri algoritmi presentati come quelli per correggere DVL o calibrazione iniziale sensori
 
-Questo lavoro di tesi, nato dalla necessità di individuare soluzioni alternative ai classici metodi di dead-reckoning per la regressione della posizione di un drone subacqueo 
+Questo lavoro di tesi, nato dalla necessità di individuare soluzioni alternative ai classici metodi di dead-reckoning per la regressione della posizione di un drone subacqueo, ha consentito di valutare diversi algoritmi, sia data-drive sia ibridi, proposti in letteratura in risposta a questa necessità. Tra questi l'architettura neurale proposta da Zhang et al., denominata NavNet, è stata selezionata e una sua implementazione è stata presentata ed esaminata nel dettaglio nel Capitolo 6. Volendo andare oltre e valutare l'influenza di differenti loss function e dimensionalità del modello sulle sue prestazioni, è stato condotto uno studio di sensibilità, in cui varie configurazioni della rete originaria sono state testate. Alla fine di questo processo una versione in particolare è risultata superiore alle altre, essendo caratterizzata dai valori più bassi di media e mediana dell'RMSE della posizione, oltre che da una più compatta distribuzione dell'errore intorno alla mediana. Questa versione, denominata v4.1.0, è basata sulla struttura originaria della NavNet e l'implementazione di una loss function originale per questo lavoro, basata su una Lp Norm Loss e sul lavoro di Wei e Sun. 
 
-In questa tesi sono stati, quindi, presentate varie architetture neurali pensate per stimare la posizione di un drone subacqueo in assenza di riferimenti esterni.  
+% Boh?
+La rete neurale, in particolare, è stata testata su 6 traiettorie di validazione, usate anche per l'addestramneto ma con combinazioni di configurazioni ambientali e operativi, e su 4 traiettorie appositamente generate. 
 
-l termine del lungo processo di raccolta ed elaborazione dei dati, 
+Naturalmente, i risultati ottenuti sono inevitabilmente condizionati dall'utilizzo di un approccio simulativo per l'ottenimento dei dati alla base dell'addestramento e della regressione. Resta quindi un punto aperto la valutazione delle effettive prestazioni in uno scenario reale, caratterizzato inevitabilmente da maggiori incertezze e sfide. 
+
+Restano, poi, ovviamente ulteriori margini di miglioramento tramite una maggiore ottimizzazione dei pesi associati alla loss function e una più fine valutazione degli iperparametri caratteristici del modello, solo sommariamente valutati in questa tesi. Sarebbe possibile anche esplorare l'utilizzo di un filtro di Kalman come misurazione aggiuntiva da fornire alla rete neurale o l'integrazione di approcci data-driven differenti a monte di questa rete, per la calibrazione dei sensori ad esempio. In un simile caso, tuttavia, occorre anche valutare l'eventuale inferenza esistente tra i due approcci neurali. 
+
+
+
+
+
 
 
 In questo paragrafo ci sarà la rappresentazione grafica di tutte le traiettorie di validazione e test per la v4.1.0 che verrà indicata come quella più prestazionale alla fine dell'analisi condotta nel precedente capitolo. Qui vorrei anche evidenziare l'aumento dell'errore in pochi secondi per le varie traiettorie come osservato durante le presentazioni dei risultati.
