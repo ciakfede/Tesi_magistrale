@@ -1197,7 +1197,9 @@ class PostProcessing:
         self.sort_versions = True  # Se True le versioni sono ordinate in modo numerico (v1.1.0, v1.1.1, ...) nei grafici di confronto, altrimenti si usa l'ordine di lettura dal file di testo
 
         # Colori associati alle versioni (slot della palette categorica) --> assegnati in ordine fisso, quindi una versione ha sempre lo stesso colore in tutti i grafici
-        self.version_colors = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
+        #self.version_colors = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
+        self.version_colors = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647',   # 1-8: palette attuale (i grafici già generati non cambiano)
+                               '#26c6ed', '#29818e', '#d02575', '#c261d1', '#7f8896', '#8c6d4f', '#acbe37', '#b4532a']   # 9-16: nuovi colori, scelti lontani dai primi 8 e tra loro
 
         #self.bootstrap_n = 10000  # Numero di ricampionamenti del bootstrap
         #self.bootstrap_ci = 95  # Livello di confidenza degli intervalli [%]
@@ -3026,7 +3028,7 @@ class PostProcessing:
                     ax.set_xticklabels([f"v{version}" for version in versions], rotation=45,
                                        fontdict=self.axis_font)
                     ax.set_ylabel(f"{metric} [m]", fontdict=self.axis_font)
-                    ax.set_title(fig_title, fontdict=self.title_font, pad=10)
+                    #ax.set_title(fig_title, fontdict=self.title_font, pad=10)
 
                     log_grid = False
                     if log_grid:
@@ -3188,11 +3190,10 @@ class PostProcessing:
                     ax.set_xlim(-0.6, len(samples) - 0.4)
                     ax.set_xticks(range(len(versions)))
                     ax.set_xticklabels([f"v{version}" for version in versions],
-                                       fontdict=self.axis_font)
+                                       fontdict=self.axis_font, rotation=45)
                     ax.set_ylabel(f"{metric} [m]" + (" (scala logaritmica)" if use_log else ""),
                                   fontdict=self.axis_font)
-                    ax.set_title(f"{axis_title} per singola missione {title_suffix}", fontdict=self.title_font,
-                                 pad=10)
+                    #ax.set_title(f"{axis_title} per singola missione {title_suffix}", fontdict=self.title_font, pad=10)
                     ax.grid(axis='y', which='major', alpha=0.3)
                     ax.grid(axis='y', which='minor', alpha=0.12)
 
@@ -3420,10 +3421,10 @@ class PostProcessing:
                     ax.set_xticks(range(len(versions)))
                     ax.set_xticklabels(
                         [f"v{version}" for version in versions],
-                        fontdict=self.axis_font)
+                        fontdict=self.axis_font, rotation=45)
                     ax.set_ylabel(f"{metric} [m]" + (" (scala logaritmica)" if use_log else ""),
                                   fontdict=self.axis_font)
-                    ax.set_title(f"Range di {axis_title} {title_suffix}", fontdict=self.title_font, pad=10)
+                    #ax.set_title(f"Range di {axis_title} {title_suffix}", fontdict=self.title_font, pad=10)
                     ax.grid(axis='y', which='major', alpha=0.3)
                     ax.grid(axis='y', which='minor', alpha=0.12)
 
