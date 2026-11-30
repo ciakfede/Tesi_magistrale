@@ -26,14 +26,15 @@
 %
 \vspace{\stretch{4}}
 %
+
 \makebox[\textwidth]{\null\hfill\def\arraystretch{1.1} % to change the spacing change this number
 \begin{minipage}[t]{.4\textwidth}
-    \begin{tabular}[t]{@{}ll@{}}
-        \fixednamesfont \thesissupervisortext: & \\
-         & \namesfont \thesissupervisoronename~\thesissupervisoronesurname \\
-         & \namesfont \thesissupervisortwoname~\thesissupervisortwosurname %\\
-         % uncomment if you need a third supervisor
-         % & \namesfont \thesissupervisorthreename~\thesissupervisorthreesurname
+    \begin{tabular}[t]{@{}l@{}}
+        \fixednamesfont \thesissupervisortext: \\
+        \hspace{2em}\namesfont \thesissupervisoronename~\thesissupervisoronesurname \\
+        \hspace{2em}\namesfont \thesissupervisortwoname~\thesissupervisortwosurname %\\
+        % uncomment if you need a third supervisor
+        % \hspace{2em}\namesfont \thesissupervisorthreename~\thesissupervisorthreesurname
     \end{tabular}
 \end{minipage}
 %
@@ -41,10 +42,12 @@
 %
 \begin{minipage}[t]{.4\textwidth}
 \begin{tabular}[t]{@{}ll@{}}
-    \fixednamesfont \thesiscandidatetext: & \\
+    \phantom{\fixednamesfont \thesiscandidatetext:} & \hspace{-2em}\fixednamesfont \thesiscandidatetext: \\
      & \namesfont \thesiscandidatename~\thesiscandidatesurname
 \end{tabular}
 \end{minipage}\hfill\null}\\
+
+
 %
 \vspace{\stretch{1}}
 %
