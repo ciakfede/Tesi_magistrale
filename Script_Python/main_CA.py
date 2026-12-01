@@ -477,7 +477,7 @@ while True:
         print(f'    Input non valido. Ripetere la scelta selezionando s, n o exit.')
 
 
-tabella_tesi(analysis.mean_correlations_dict, ROOT_DIR)
+tabella_tesi_old(analysis.mean_correlations_dict, ROOT_DIR)
 
 # Condizione di verifica per l'ingresso nel ciclo --> la lista deve contenere elementi e il metodo di gestione dati deve essere interpolazione (altrimenti avrei troppi NaN)
 #if tutte_le_tabelle and processing_method == 'interpolazione':

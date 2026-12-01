@@ -344,67 +344,66 @@
     \end{xltabular}
 \endgroup
 
-\begingroup
 
+\begingroup
     \footnotesize
     \keepXColumns
-    \renewcommand{\arraystretch}{1.4}
+    \renewcommand{\arraystretch}{1.5}
     \begin{tabularx}{\textwidth}{|X | cc | cc |}
-        \caption{Presentazione coefficienti di correlazione medi significativi}
-        \label{tab:analisi_correlazione} \\\hline
-
-        \textbf{Relazione} & \multicolumn{2}{c|}{\textbf{Resampling}} & \multicolumn{2}{c|}{\textbf{Interpolazione}} \\
-        \cline{2-5}
-        & \textbf{Pearson} & \textbf{Spearman} & \textbf{Pearson} & \textbf{Spearman} \\
-        \hline
-        \endfirsthead
-        \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
-        \hline
-        & \textbf{Pearson} & \textbf{Spearman} & \textbf{Pearson} & \textbf{Spearman} \\
-        \hline
-        \endhead
-        \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
-        \endfoot
-        \hline \endlastfoot
-        DVL\_Altitude [m] <--> Depth [m] & -0.788 & -0.871 & -0.788 & -0.871 \\
-        DVL\_Vx [m/s] <--> Mot\_FW1 [\%] & 0.739 & 0.763 & 0.741 & 0.767 \\
-        DVL\_Vx [m/s] <--> Mot\_FW2 [\%] & 0.820 & 0.762 & 0.822 & 0.765 \\
-        DVL\_Vx [m/s] <--> Ref\_Vx [\%] & 0.711 & 0.680 & 0.715 & 0.684 \\
-        DVL\_Vx [m/s] <--> X\_body\_ist [m] & 0.939 & 0.912 & 0.447 & 0.674 \\
-        DVL\_Vy [m/s] <--> Mot\_FL [\%] & 0.427 & 0.436 & 0.444 & 0.454 \\
-        DVL\_Vy [m/s] <--> Mot\_RL [\%] & -0.373 & -0.436 & -0.390 & -0.454 \\
-        DVL\_Vy [m/s] <--> Ref\_$\omega$z [\%] & -0.347 & -0.403 & -0.364 & -0.423 \\
-        DVL\_Vy [m/s] <--> Y\_body\_ist [m] & 0.823 & 0.806 & 0.483 & 0.708 \\
-        DVL\_Vy [m/s] <--> Yaw [deg] & 0.000 & 0.388 & 0.000 & 0.397 \\
-        DVL\_Vz [m/s] <--> Depth\_Rate [m/s] & 0.801 & 0.634 & 0.802 & 0.633 \\
-        DVL\_Vz [m/s] <--> Mot\_FV [\%] & 0.522 & 0.000 & 0.524 & 0.000 \\
-        DVL\_Vz [m/s] <--> Mot\_RV [\%] & 0.682 & 0.589 & 0.685 & 0.592 \\
-        DVL\_Vz [m/s] <--> Ref\_Vz [\%] & 0.686 & 0.605 & 0.689 & 0.606 \\
-        Delta\_East [m] <--> Yaw [deg] & -0.435 & -0.437 & 0.000 & -0.377 \\
-        Depth\_Rate [m/s] <--> Mot\_FV [\%] & 0.530 & 0.459 & 0.531 & 0.462 \\
-        Depth\_Rate [m/s] <--> Mot\_RV [\%] & 0.575 & 0.348 & 0.577 & 0.350 \\
-        Depth\_Rate [m/s] <--> Pitch [deg] & -0.391 & -0.398 & -0.393 & -0.399 \\
-        Depth\_Rate [m/s] <--> Ref\_Vz [\%] & 0.631 & 0.579 & 0.634 & 0.581 \\
-        Mot\_FL [\%] <--> Mot\_RL [\%] & -0.888 & -0.998 & -0.888 & -0.998 \\
-        Mot\_FL [\%] <--> Ref\_$\omega$z [\%] & -0.866 & -0.950 & -0.868 & -0.951 \\
-        Mot\_FL [\%] <--> Y\_body\_ist [m] & 0.539 & 0.559 & 0.000 & 0.453 \\
-        Mot\_FV [\%] <--> Mot\_RV [\%] & 0.721 & 0.000 & 0.721 & 0.000 \\
-        Mot\_FV [\%] <--> Pitch [deg] & -0.362 & -0.569 & -0.363 & -0.572 \\
-        Mot\_FV [\%] <--> Ref\_Vz [\%] & 0.818 & 0.657 & 0.820 & 0.659 \\
-        Mot\_FV [\%] <--> Ref\_$\omega$y [\%] & 0.000 & -0.373 & 0.000 & -0.372 \\
-        Mot\_FW1 [\%] <--> Mot\_FW2 [\%] & 0.841 & 0.744 & 0.841 & 0.745 \\
-        Mot\_FW1 [\%] <--> Ref\_Vx [\%] & 0.769 & 0.793 & 0.769 & 0.795 \\
-        Mot\_FW1 [\%] <--> X\_body\_ist [m] & 0.701 & 0.723 & 0.332 & 0.529 \\
-        Mot\_FW2 [\%] <--> Ref\_Vx [\%] & 0.855 & 0.800 & 0.858 & 0.803 \\
-        Mot\_FW2 [\%] <--> X\_body\_ist [m] & 0.775 & 0.724 & 0.374 & 0.521 \\
-        Mot\_RL [\%] <--> Ref\_$\omega$z [\%] & 0.838 & 0.949 & 0.838 & 0.950 \\
-        Mot\_RL [\%] <--> Y\_body\_ist [m] & -0.491 & -0.558 & 0.000 & -0.453 \\
-        Mot\_RV [\%] <--> Ref\_Vz [\%] & 0.934 & 0.676 & 0.935 & 0.676 \\
-        Mot\_RV [\%] <--> Ref\_$\omega$y [\%] & 0.000 & 0.745 & 0.000 & 0.747 \\
-        Pitch [deg] <--> Ref\_Vz [\%] & 0.000 & -0.349 & 0.000 & -0.350 \\
-        Pitch [deg] <--> Ref\_$\omega$y [\%] & 0.666 & 0.626 & 0.668 & 0.630 \\
-        Ref\_Vx [\%] <--> X\_body\_ist [m] & 0.671 & 0.640 & 0.000 & 0.436 \\
-        Ref\_$\omega$z [\%] <--> Y\_body\_ist [m] & -0.462 & -0.520 & 0.000 & -0.416 \\
-        Y\_body\_ist [m] <--> Yaw [deg] & 0.000 & 0.398 & 0.000 & 0.361 \\
+    \caption{Analisi comparativa dei risultati medi}
+    \label{tab:analisi_correlazione} \\\hline
+    \textbf{Relazione} & \multicolumn{2}{c|}{\textbf{Resampling}} & \multicolumn{2}{c|}{\textbf{Interpolazione}} \\
+    \cline{2-5}
+    & \textbf{Pearson} & \textbf{Spearman} & \textbf{Pearson} & \textbf{Spearman} \\
+    \hline
+    \endfirsthead
+    \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
+    \hline
+    & \textbf{Pearson} & \textbf{Spearman} & \textbf{Pearson} & \textbf{Spearman} \\
+    \hline
+    \endhead
+    \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
+    \endfoot
+    \hline \endlastfoot
+    DVL\_Altitude [m] <--> Depth [m] & -0.789 & -0.875 & -0.788 & -0.875 \\
+    DVL\_Vx [m/s] <--> Mot\_FW1 [\%] & 0.740 & 0.766 & 0.742 & 0.770 \\
+    DVL\_Vx [m/s] <--> Mot\_FW2 [\%] & 0.822 & 0.764 & 0.824 & 0.767 \\
+    DVL\_Vx [m/s] <--> Ref\_Vx [\%] & 0.712 & 0.681 & 0.716 & 0.685 \\
+    DVL\_Vx [m/s] <--> X\_body\_ist [m] & 0.941 & 0.913 & 0.449 & 0.677 \\
+    DVL\_Vy [m/s] <--> Mot\_FL [\%] & 0.428 & 0.438 & 0.446 & 0.456 \\
+    DVL\_Vy [m/s] <--> Mot\_RL [\%] & -0.374 & -0.438 & -0.391 & -0.456 \\
+    DVL\_Vy [m/s] <--> Ref\_$\omega$z [\%] & -0.348 & -0.404 & -0.364 & -0.424 \\
+    DVL\_Vy [m/s] <--> Y\_body\_ist [m] & 0.823 & 0.806 & 0.483 & 0.708 \\
+    DVL\_Vy [m/s] <--> Yaw [deg] & 0.000 & 0.383 & 0.000 & 0.392 \\
+    DVL\_Vz [m/s] <--> Depth\_Rate [m/s] & 0.808 & 0.643 & 0.809 & 0.642 \\
+    DVL\_Vz [m/s] <--> Mot\_FV [\%] & 0.528 & 0.000 & 0.530 & 0.000 \\
+    DVL\_Vz [m/s] <--> Mot\_RV [\%] & 0.688 & 0.595 & 0.691 & 0.599 \\
+    DVL\_Vz [m/s] <--> Ref\_Vz [\%] & 0.692 & 0.613 & 0.696 & 0.614 \\
+    Delta\_East [m] <--> Yaw [deg] & -0.433 & -0.434 & 0.000 & -0.375 \\
+    Depth\_Rate [m/s] <--> Mot\_FV [\%] & 0.532 & 0.459 & 0.534 & 0.463 \\
+    Depth\_Rate [m/s] <--> Mot\_RV [\%] & 0.575 & 0.353 & 0.576 & 0.355 \\
+    Depth\_Rate [m/s] <--> Pitch [deg] & -0.389 & -0.398 & -0.390 & -0.399 \\
+    Depth\_Rate [m/s] <--> Ref\_Vz [\%] & 0.631 & 0.581 & 0.633 & 0.583 \\
+    Mot\_FL [\%] <--> Mot\_RL [\%] & -0.886 & -0.998 & -0.886 & -0.998 \\
+    Mot\_FL [\%] <--> Ref\_$\omega$z [\%] & -0.865 & -0.950 & -0.867 & -0.951 \\
+    Mot\_FL [\%] <--> Y\_body\_ist [m] & 0.541 & 0.561 & 0.000 & 0.455 \\
+    Mot\_FV [\%] <--> Mot\_RV [\%] & 0.723 & 0.000 & 0.723 & 0.000 \\
+    Mot\_FV [\%] <--> Pitch [deg] & -0.365 & -0.572 & -0.366 & -0.575 \\
+    Mot\_FV [\%] <--> Ref\_Vz [\%] & 0.822 & 0.660 & 0.823 & 0.662 \\
+    Mot\_FV [\%] <--> Ref\_$\omega$y [\%] & 0.000 & -0.373 & 0.000 & -0.372 \\
+    Mot\_FW1 [\%] <--> Mot\_FW2 [\%] & 0.839 & 0.745 & 0.840 & 0.745 \\
+    Mot\_FW1 [\%] <--> Ref\_Vx [\%] & 0.766 & 0.792 & 0.766 & 0.794 \\
+    Mot\_FW1 [\%] <--> X\_body\_ist [m] & 0.701 & 0.725 & 0.332 & 0.530 \\
+    Mot\_FW2 [\%] <--> Ref\_Vx [\%] & 0.853 & 0.798 & 0.856 & 0.801 \\
+    Mot\_FW2 [\%] <--> X\_body\_ist [m] & 0.776 & 0.725 & 0.375 & 0.523 \\
+    Mot\_RL [\%] <--> Ref\_$\omega$z [\%] & 0.835 & 0.949 & 0.836 & 0.949 \\
+    Mot\_RL [\%] <--> Y\_body\_ist [m] & -0.491 & -0.560 & 0.000 & -0.455 \\
+    Mot\_RV [\%] <--> Ref\_Vz [\%] & 0.933 & 0.679 & 0.934 & 0.679 \\
+    Mot\_RV [\%] <--> Ref\_$\omega$y [\%] & 0.000 & 0.742 & 0.000 & 0.744 \\
+    Pitch [deg] <--> Ref\_Vz [\%] & 0.000 & -0.348 & 0.000 & -0.349 \\
+    Pitch [deg] <--> Ref\_$\omega$y [\%] & 0.664 & 0.627 & 0.667 & 0.632 \\
+    Ref\_Vx [\%] <--> X\_body\_ist [m] & 0.670 & 0.640 & 0.000 & 0.437 \\
+    Ref\_$\omega$z [\%] <--> Y\_body\_ist [m] & -0.462 & -0.522 & 0.000 & -0.418 \\
+    Y\_body\_ist [m] <--> Yaw [deg] & 0.000 & 0.392 & 0.000 & 0.357 \\
     \end{tabularx}
 \endgroup
