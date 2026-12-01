@@ -1964,7 +1964,7 @@ class PostProcessing:
         #plt.title(title, fontdict = self.title_font, loc ="center", pad = 10)
         plt.xlabel('East [m]', fontdict = self.axis_font)
         plt.ylabel('North [m]', fontdict = self.axis_font)
-        plt.legend(fontsize = 16)
+        plt.legend(fontsize = 15)
         plt.minorticks_on()
         plt.grid(True, linestyle=':', alpha=0.6)
         plt.axis('equal')
