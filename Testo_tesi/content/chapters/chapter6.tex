@@ -17,7 +17,7 @@ Come anticipato, il primo aspetto da valutare in questa fase risulta essere prop
         \renewcommand{\arraystretch}{1.4}
         \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 
-            \caption{Metriche di valutazione delle versioni al variare della batch\_size}
+            \caption{Metriche di valutazione al variare della batch\_size}
             \label{tab:v1_batch_results} \\
             \hline
             \textbf{} & \textbf{Codice versione} & \textbf{P10 [m]} & \textbf{Media [m]} & \textbf{Mediana [m]} & \textbf{P90 [m]} \\
@@ -119,7 +119,7 @@ Fissati tutti i parametri della rete neurale, occorre svolgere una verifica sper
         \renewcommand{\arraystretch}{1.4}
         \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 
-            \caption{Metriche di valutazione delle versioni al variare delle features del dataset}
+            \caption{Metriche di valutazione al variare delle features del dataset}
             \label{tab:v1_data_results} \\
             \hline
             \textbf{} & \textbf{Codice versione} & \textbf{P10 [m]} & \textbf{Media [m]} & \textbf{Mediana [m]} & \textbf{P90 [m]} \\
@@ -137,10 +137,10 @@ Fissati tutti i parametri della rete neurale, occorre svolgere una verifica sper
 
             \hline \endlastfoot
 
-            \multirow{5}{*}{validazione} & v1.0.02 & 0.63 & 2.42 & 1.68 & 3.91 \\
+            \multirow{3}{*}{validazione} & v1.0.02 & 0.63 & 2.42 & 1.68 & 3.91 \\
             & v1.0.04 & 1.35 & 2.87 & 2.31 & 3.97 \\
             & v1.0.05 & 0.71 & 2.16 & 1.64 & 4.54 \\
-            & v1.0.06 & 1.12 & 3.09 & 2.27 & 6.22 \\
+            \multirow{2}{*}{} & v1.0.06 & 1.12 & 3.09 & 2.27 & 6.22 \\
             & v1.0.07 & 1.03 & 2.14 & 1.57 & 3.91 \\ \hline
 
             \multirow{5}{*}{test} & v1.0.02 & 2.07 & 17.22 & 4.97 & 57.59  \\
@@ -226,14 +226,9 @@ Dall'analisi dei valori numerici riportati risulta possibile, inoltre, estrapola
 
 \section{Analisi al variare della loss function}
 
-Nonostante la rete neurale nella sua prima versione mostri prestazioni già sufficientemente valide, la presenza delle criticità evidenziate suggerisce l'esistenza di possibili margini di miglioramento. Per esplorare queste potenzialità, il primo elemento su cui ci si focalizza è la loss function, responsabile di una buona parte del processo di apprendimento e, di conseguenza, della capacità di generalizzazione e predizione del modello. Nello specifico, come già discusso nel Capitolo 2, la L2 Loss (\textbf{v1}) presenta alcune criticità, la più significativa delle quali è legata alla gestione degli outlier nei dati. Una prima variazione può, dunque, comportare proprio la sostituzione di tale funzione con una L1 Loss (\textbf{v2}) che, in presenza di effettivi outlier non correttamente gestiti dalla rete neurale, dovrebbe portare ad un miglioramento delle prestazioni del modello. Una soluzione alternativa, decisamente più sofisticata, coinvolge, invece, l'utilizzo di una Log-Cosh Loss (\textbf{v3}); come già evidenziato, infatti, una simile funzione consente di ottenere un comportamento più bilanciato, sfruttando i pregi di entrambe le precedenti funzioni.
+Nonostante la rete neurale nella sua prima versione mostri prestazioni già sufficientemente valide, la presenza delle criticità evidenziate suggerisce l'esistenza di possibili margini di miglioramento. Per esplorare queste potenzialità, il primo elemento su cui ci si focalizza è la loss function, responsabile di una buona parte del processo di apprendimento e, di conseguenza, della capacità di generalizzazione e predizione del modello. Nello specifico, come già discusso nel Capitolo 2, la L2 Loss (\textbf{v1}) presenta alcune criticità, la più significativa delle quali è legata alla gestione degli outlier nei dati. Una prima variazione può, dunque, coinvolgere proprio la sostituzione di tale funzione con una L1 Loss (\textbf{v2}) che, in presenza di effettivi outlier non correttamente gestiti dalla rete neurale, dovrebbe portare ad un miglioramento delle prestazioni del modello. Una soluzione alternativa, decisamente più sofisticata, coinvolge, invece, l'utilizzo di una Log-Cosh Loss (\textbf{v3}); come già evidenziato, infatti, una simile funzione consente di ottenere un comportamento più bilanciato, sfruttando i pregi di entrambe le precedenti funzioni.
 
-% Possibile introduzione al problema se la descrizione teorica della funzione va messa nel Capitolo 2
-%Infine, volendo valutare gli effetti di un differente approccio al problema si è considerato l'utilizzo della funzione originale Lp Norm Loss (\textbf{v4}), che, grazie alle sue caratteristiche, consente di prendere in esame anche l'errore accumulato nel tempo e la distanza tra la predizione del modello e quella ottenuta dall'integrazione della misurazione DVL. 
-%L'utilizzo di quest'ultima tecnica, una cui descrizione dettagliata si può trovare nel Capitolo 2, in particolare, introduce nel modello diversi iperparametri aggiuntivi. 
-
-
-In tutti questi casi, tuttavia, vengono sfruttate unicamente le informazioni legate alla differenza tra la posizione target e quella stimata dal modello per ogni secondo di iterazione. Teoricamente, introdurre nel processo anche indicazioni sulla stima della posizione ottenuta tramite tecniche di dead-reckoning, e una maggiore conoscenza dell'evoluzione temporale dell'errore, potrebbe portare degli effettivi benefici prestazionali. Prendendo ispirazione dal lavoro svolto da Wei e Sun\cite{Lp_Wei}, si è, quindi, definita una funzione di perdita originale, basata sull'utilizzo di una \textit{Mixed $L_p$ Norm Regularization}, introdotta per la prima volta da Fournier e Oldenburg\cite{Lp_norm_reg}; pertanto, la funzione sarà identificata proprio con il nome di \textbf{$L_p$ Norm Loss} (\textbf{v4}) nel prosieguo. Entrando nel merito, l'approccio proposto dai due autori è stato pensato per poter contemporaneamente stimare i valori di due proprietà geofisiche normalmente associate a modelli differenti, nello specifico la densità ($m_{1}$) e la suscettività ($m_{2}$), a partire da due set di dati distinti. Di conseguenza, la formulazione matematica impiegata tiene conto di questa suddivisione, presentando per ogni modello un termine di errore $\Phi_{d, i}$, di carattere più tradizionale e legato all'errore della previsione $d^{\text{pre}}$ rispetto all'effettivo valore osservato $d^{\text{obs}}$, e un termine di regolarizzazione $\Phi_{m, i}$, calcolato proprio mediante la $L_p$ Norm Regularization, che sfrutta la somma di una componente di \textit{smallness} e una di \textit{smoothness}; a questi si aggiunge, poi, un termine di accoppiamento $\Phi_{c}$, che consente lo scambio di informazioni tra i due modelli ed è basato sul \textit{cross-gradients coupling method}, presentato da Gallardo e Meju\cite{Cross_coupling_gradient}. Il vantaggio principale di un simile approccio consiste nella sua elevata flessibilità, conferita sia dalla possibilità di utilizzare differenti norme per le due componenti del termine di regolarizzazione, sia dall'uso dei numerosi coefficienti presenti nelle relazioni.  
+In tutti questi casi, tuttavia, vengono sfruttate unicamente le informazioni legate alla differenza tra la posizione target e quella stimata dal modello per ogni secondo di iterazione. Teoricamente, introdurre nel processo anche indicazioni sulla stima della posizione ottenuta tramite tecniche di dead-reckoning, e una maggiore conoscenza dell'evoluzione temporale dell'errore, potrebbe portare degli effettivi benefici prestazionali. Prendendo ispirazione dal lavoro svolto da Wei e Sun\cite{Lp_Wei}, si è, quindi, definita una funzione di perdita originale, basata sull'utilizzo di una \textit{Mixed $L_p$ Norm Regularization}, introdotta per la prima volta da Fournier e Oldenburg\cite{Lp_norm_reg}; sulla base di ciò, la funzione sarà identificata proprio con il nome di $\mathbf{L_p}$ \textbf{Norm Loss} (\textbf{v4}) nel prosieguo. Entrando nel merito, l'approccio proposto dai due autori è stato pensato per poter contemporaneamente stimare i valori di due proprietà geofisiche normalmente associate a modelli differenti, nello specifico la densità ($m_{1}$) e la suscettività ($m_{2}$), a partire da due set di dati distinti. Di conseguenza, la formulazione matematica impiegata tiene conto di questa suddivisione, presentando per ogni modello un termine di errore $\Phi_{d, i}$, di carattere più tradizionale e legato all'errore della previsione $d^{\text{pre}}$ rispetto all'effettivo valore osservato $d^{\text{obs}}$, e un termine di regolarizzazione $\Phi_{m, i}$, calcolato proprio mediante la $L_p$ Norm Regularization, che sfrutta la somma di una componente di \textit{smallness} e una di \textit{smoothness}; a questi si aggiunge, poi, un termine di accoppiamento $\Phi_{c}$, che consente lo scambio di informazioni tra i due modelli ed è basato sul \textit{cross-gradients coupling method}, presentato da Gallardo e Meju\cite{Cross_coupling_gradient}. Il vantaggio principale di un simile approccio consiste nella sua elevata flessibilità, conferita sia dalla possibilità di utilizzare differenti norme per le due componenti del termine di regolarizzazione, sia dall'uso dei numerosi coefficienti presenti nelle relazioni.  
 
     \begin{equation}
         \begin{aligned}
@@ -246,7 +241,7 @@ In tutti questi casi, tuttavia, vengono sfruttate unicamente le informazioni leg
         \label{eq:Lp_og}
     \end{equation}
 
-Tuttavia, nella rete neurale sviluppata per questa tesi si ha un unico modello, necessario a stimare il vettore degli spostamenti, così come unico è anche il dataset. Tenendo conto di ciò e considerando le specifiche peculiarità legate ad un problema di posizionamento, occorre, dunque, adattare la formulazione mostrata in (\ref{eq:Lp_og}). Nel dettaglio, mentre il termine $\Phi_{d}$ resta pressoché invariato e, sostanzialmente, coincidente con una normale L2 Loss, cambia a livello concettuale il termine di regolarizzazione. In questo caso, infatti, la componente di smallness diventa rappresentativa della distanza tra lo spostamento predetto dalla rete neurale e quello ottenuto tramite integrazione del vettore velocità, mentre quella di smoothness è legata alla differenza tra lo spostamento stimato in secondi consecutivi. Inoltre, si sceglie di introdurre un termine aggiuntivo, legato all'MSE dell'errore complessivamente accumulato nella finestra di osservazione di $K$ secondi. Per quanto detto, la minimizzazione della funzione di perdita passa, di conseguenza, anche dalla riduzione dell'errore rispetto alla navigazione in dead-reckoning, richiamando in parte il meccanismo di funzionamento dell'architettura RBFNN presentata nel Capitolo 3, dal mantenimento di una gradualità nella variazione dello spostamento, favorendo una maggiore attinenza alla dinamica reale, e dalla minimizzazione dell'errore accumulato nei secondi di osservazione di una specifica finestra temporale. Un tema da evidenziare è legato al cambiamento strutturale apportato al meccanismo di suddivisione del dataset, reso necessario proprio dalla presenza del termine $\Phi_{\text{cum}}$. Dovendo valutare l'evoluzione della posizione attraverso più secondi consecutivi, segmentare il dataset in finestre da 1 singolo secondo, ognuna contenente 5 o 10 misurazioni a seconda della frequenza del sensore, aggregate poi in batch da 32 secondi non è più sufficiente. Pertanto, si introduce un ulteriore parametro da ottimizzare in concomitanza dells batch\_size $B$, ovvero la window\_size $K$. 
+Tuttavia, nella rete neurale sviluppata per questa tesi si ha un unico modello, necessario a stimare il vettore degli spostamenti, così come unico è anche il dataset. Tenendo conto di ciò e considerando le specifiche peculiarità legate ad un problema di posizionamento, occorre, dunque, adattare la formulazione mostrata in (\ref{eq:Lp_og}). Nel dettaglio, mentre il termine $\Phi_{d}$ resta pressoché invariato e, sostanzialmente, coincidente con una normale L2 Loss, cambia a livello concettuale il termine di regolarizzazione. In questo caso, infatti, la componente di smallness diventa rappresentativa della distanza tra lo spostamento predetto dalla rete neurale e quello ottenuto tramite integrazione del vettore velocità, mentre quella di smoothness è legata alla differenza tra lo spostamento stimato in secondi consecutivi. Inoltre, si sceglie di introdurre un termine aggiuntivo, legato all'MSE dell'errore complessivamente accumulato nella finestra di osservazione di $K$ secondi. Per quanto detto, la minimizzazione della funzione di perdita passa anche dalla riduzione dell'errore rispetto alla navigazione in dead-reckoning, richiamando in parte il meccanismo di funzionamento dell'architettura RBFNN presentata nel Capitolo 3, dal mantenimento di una gradualità nella variazione dello spostamento, favorendo una maggiore attinenza alla dinamica reale, e dalla minimizzazione dell'errore accumulato nei secondi di osservazione di una specifica finestra temporale. Un tema da evidenziare è legato al cambiamento strutturale apportato al meccanismo di suddivisione del dataset, reso necessario proprio dalla presenza del termine $\Phi_{\text{cum}}$. Dovendo valutare l'evoluzione della posizione attraverso più secondi consecutivi, segmentare il dataset in finestre da 1 singolo secondo, ognuna contenente 5 o 10 misurazioni a seconda della frequenza del sensore, aggregate poi in batch da 32 secondi non è più sufficiente. Pertanto, si introduce un ulteriore parametro da ottimizzare in concomitanza della batch\_size $B$, ovvero la window\_size $K$. 
 
 Quanto discusso, tenendo conto della necessità di utilizzare termini di spostamento normalizzati, si traduce, a livello matematico, nella formulazione presentata nel seguito, in grado di stimare la loss function per ogni finestra temporale di $K$ secondi considerata in una mini-batch:
 
@@ -324,7 +319,7 @@ Nello specifico, le varianti prese in considerazione sono 8, pensate per esamina
         \renewcommand{\arraystretch}{1.4}
         \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 
-            \caption{Metriche di valutazione delle versioni al variare di window e batch size}
+            \caption{Metriche di valutazione al variare di window e batch size}
             \label{tab:v4_batch_results} \\
             \hline
             \textbf{} & \textbf{Codice versione} & \textbf{P10 [m]} & \textbf{Media [m]} & \textbf{Mediana [m]} & \textbf{P90 [m]} \\
@@ -342,11 +337,11 @@ Nello specifico, le varianti prese in considerazione sono 8, pensate per esamina
 
             \hline \endlastfoot
 
-            \multirow{8}{*}{validazione} & v4.0.01 & 0.67 & 1.69 & 1.10 & 2.29 \\
+            \multirow{4}{*}{validazione} & v4.0.01 & 0.67 & 1.69 & 1.10 & 2.29 \\
             & v4.0.02 & 0.99 & 2.01 & 1.36 & 2.62 \\
             & v4.0.03 & 0.62 & 1.76 & 1.09 & 2.58 \\
             & v4.0.04 & 0.66 & 1.86 & 1.45 & 2.91 \\
-            & v4.0.05 & 1.06 & 2.56 & 2.04 & 3.50 \\
+            \multirow{4}{*}{validazione} & v4.0.05 & 1.06 & 2.56 & 2.04 & 3.50 \\
             & v4.0.06 & 0.82 & 2.37 & 1.67 & 4.60 \\
             & v4.0.07 & 0.52 & 1.80 & 1.23 & 3.09 \\
             & v4.0.08 & 0.74 & 2.39 & 1.95 & 4.09 \\ \hline
@@ -406,7 +401,7 @@ Valutato anche quest'ultimo aspetto, è possibile procedere con la comparazione 
         \renewcommand{\arraystretch}{1.5}
         \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
 
-            \caption{Metriche di valutazione delle versioni al variare della loss function}
+            \caption{Metriche di valutazione al variare della loss function}
             \label{tab:loss_function_analysis} \\
             \hline
             \textbf{} & \textbf{Codice versione} & \textbf{P10 [m]} & \textbf{Media [m]} & \textbf{Mediana [m]} & \textbf{P90 [m]} \\
@@ -445,11 +440,11 @@ Valutato anche quest'ultimo aspetto, è possibile procedere con la comparazione 
 
 \section{Analisi al variare della dimensionalità}
 
-Al fine di esplorare ulteriori possibilità di miglioramento delle prestazioni del modello, si rende necessario prendere in considerazione variazioni più sostanziali della sua architettura e, in particolare, della sua dimensionalità. Tipicamente, infatti, un aumento del numero di neuroni degli hidden layer, del numero di fully connected layers o di entrambi, può contribuire ad accrescere la capacità rappresentativa del modello, favorendo l'apprendimento di relazioni complesse a partire dai dati. Nello specifico, per ogni loss function esaminata nel precedente paragrafo, sono state definite sette configurazioni uniche, in aggiunta a quella già valutata, incentrate sia su variazioni dei singoli parametri, con hidden\_size ($h$) pari a 50, 150 e 300 e l'uso di uno o due fully connected layers aggiuntivi, sia su combinazioni degli stessi. Inoltre, data la particolare struttura della NavNet, caratterizzata dalla presenza di due rami capaci di lavorare in parallelo, si è scelto di valutare le prestazioni di ognuna di queste versioni anche su una variante dell'architettura orginaria, dotata di un ramo aggiuntivo incaricato di elaborare le sole grandezze di riferimento, legate a motori e velocità. Si arriva così a 16 versioni del modello per ogni loss function, identificate tramite una precisa codifica a 3 numeri, nella forma \textbf{vX.Y.Z}. Più nel dettaglio, il primo valore rappresenta la loss function utilizzata, coerentemente con la nomenclatura presentata nel precedente paragrafo, il secondo indica il numero di rami su cui si basa la struttura generale, mentre il terzo rappresenta la specifica combinazione di hidden\_size e numero di fully connected layers usata per la configurazione. All'interno della \emph{Tabella} \ref{tab:nomenclatura} è fornita una panoramica delle configurazioni testate, oltre ad un'indicazione sull'effettivo numero di parametri ($N$) associati ad ognuna. Questo valore, rappresentativo del numero di pesi e bias dell'intera rete, è stato calcolato mediante una somma del numero di parametri caratteristici di ogni layer presente, valutati separatamente come di seguito descritto:
+Al fine di esplorare ulteriori possibilità di miglioramento delle prestazioni del modello, si rende necessario prendere in considerazione variazioni più sostanziali della sua architettura e, in particolare, della sua dimensionalità. Tipicamente, infatti, un aumento del numero di neuroni degli hidden layer, del numero di fully connected layers o di entrambi, può contribuire ad accrescere la capacità rappresentativa del modello, favorendo l'apprendimento di relazioni complesse a partire dai dati. Nello specifico, per ogni loss function esaminata nel precedente paragrafo, sono state definite sette configurazioni uniche, in aggiunta a quella già valutata, incentrate sia su variazioni dei singoli parametri, con hidden\_size ($h$) pari a 50, 150 e 300 e l'uso di uno o due fully connected layers aggiuntivi, sia su combinazioni degli stessi. Inoltre, data la particolare struttura della NavNet, caratterizzata dalla presenza di due rami capaci di lavorare in parallelo, si è scelto di valutare le prestazioni di ognuna di queste versioni anche su una variante dell'architettura originaria, dotata di un ramo aggiuntivo incaricato di elaborare le sole grandezze di riferimento, legate a motori e velocità. Si arriva così a 16 versioni del modello per ogni loss function, identificate tramite una precisa codifica a 3 numeri, nella forma \textbf{vX.Y.Z}. Più nel dettaglio, il primo valore rappresenta la loss function utilizzata, coerentemente con la nomenclatura presentata nel precedente paragrafo, il secondo indica il numero di rami su cui si basa la struttura generale, mentre il terzo rappresenta la specifica combinazione di hidden\_size e numero di fully connected layers usata per la configurazione. All'interno della \emph{Tabella} \ref{tab:nomenclatura} è fornita una panoramica delle configurazioni testate, oltre ad un'indicazione sull'effettivo numero di parametri ($N$) associati ad ognuna. Questo valore, rappresentativo del numero di pesi e bias dell'intera rete, è stato calcolato mediante una somma del numero di parametri caratteristici di ogni layer presente, valutati separatamente come di seguito descritto:
 
     \begin{itemize}
 
-        \item \textit{LSTM}: la dimensionalità di un singolo blocco LSTM dipende direttamente dalla sua struttura e dal principio di funzionamento, già introdotti nel Capitolo 2. Ai fini di questa analisi, tuttavia, è sufficiente considerare la sequenza di elaborazione, che porta, infine, alla produzione del vettore di output, basata su 3 gate posti in successione e la definizione del cosiddetto stato candidato. Per ognuno di questi, il vettore di hidden\_size elementi risultante è costruito a partire dall'analisi del vettore delle grandezze di input, di $N_{\text{data}}$ elementi, e dallo stato nascosto passato, di $h$ elementi. Il numero totale di pesi per ogni gate, pertanto, dipende proprio dalla somma delle dimensioni caratteristiche di quest'ultimi, ovviamente moltiplicandole per la hidden\_size stessa. A questi occorre, poi, aggiungere i bias, racchiusi per ogni gate in due vettori da $h$ elementi ciasuno, giungendo alla seguente formulazione:
+        \item \textit{LSTM}: la dimensionalità di un singolo blocco LSTM dipende direttamente dalla sua struttura e dal principio di funzionamento, già introdotti nel Capitolo 2. Ai fini di questa analisi, tuttavia, è sufficiente considerare la sequenza di elaborazione, che porta, infine, alla produzione del vettore di output, basata su 3 gate posti in successione e la definizione del cosiddetto stato candidato. Per ognuno di questi, il vettore di hidden\_size elementi risultante è costruito a partire dall'analisi del vettore delle grandezze di input, di $N_{\text{data}}$ elementi, e dallo stato nascosto passato, di $h$ elementi. Il numero totale di pesi per ogni gate, pertanto, dipende proprio dalla somma delle dimensioni caratteristiche di quest'ultimi, ovviamente moltiplicate per la hidden\_size stessa. A questi occorre, poi, aggiungere i bias, racchiusi per ogni gate in due vettori da $h$ elementi ciascuno, giungendo alla seguente formulazione:
         
             \begin{equation}
                 N_{\text{LSTM}} = 4 * (N_{\text{data}}*h + h^{2} + 2*h)
@@ -463,16 +458,16 @@ Al fine di esplorare ulteriori possibilità di miglioramento delle prestazioni d
                 \label{eq:SAM_size}
             \end{equation}
 
-        \item \textit{FC layers}: l'ultimo elemento del modello si rivela essere anche il più articolato. Sebbene la stima dei parametri di un singolo layer sia immediata, essendo questo basato su una semplice funzione lineare seguita da una funzione di attivazione, la variabilità del numero di layer e, di conseguenza, del numero di neuroni di ciascuno di essi ne complica la generalizzazione matematica. Per ogni layer, quindi, il numero di parametri dipendono dalla dimensione del vettore in ingresso $n_{i-1}$ e del vettore in uscita $n_{i}$, corrispondente anche al numero di neuroni del layer:
+        \item \textit{FC layers}: l'ultimo elemento del modello si rivela essere anche il più articolato, a causa della variabilità dei parametri di configurazione imposta. Sebbene la stima dei parametri di un singolo layer sia immediata, essendo questo basato su una semplice funzione lineare seguita da una funzione di attivazione, il numero di layer e di rami della specifica architettura valutata impatta direttamente sul numero di neuroni di ciascun layer. Volendo definire una formulazione matematica generalizzata, occorre, pertanto, considerare come variabili sia la dimensione del vettore in ingresso $n_{i-1}$ sia quella del vettore in uscita $n_{i}$, corrispondente anche al numero di neuroni del layer:
         
             \begin{equation}
-                N_{\text{FCL, i}} = n_{i} * (n_{i-1} + 1)
+                N_{\text{FCL, i}} = n_{i} \cdot (n_{i-1} + 1) \implies \displaystyle N_{\text{FC}} = \sum_{i=1}^{n_{\text{layers}}} n_{i} \cdot (n_{i-1} + 1)
                 \label{eq:FC_size}
             \end{equation}
         
     \end{itemize}
 
-Sommando, dunque, i termini descritti, valutando opportunamente il numero di grandezze di input per ogni ramo e le dimensioni iniziale e finale di ogni FC layer, legate al numero di layer stesso e al numero di rami complessivi, è possibile definire una relazione per la stima della dimensionalità complessiva:
+Coniugando oppportunamente i termini appena descritti, in funzione del numero di rami complessivi e del numero di grandezze di input di ognuno di essi, è possibile, quindi, ricavare una stima della dimensionalità del modello con la seguente relazione:
 
     \begin{equation}
         N_{\text{modello}} = \sum_{N_{\text{rami}}} (N_{\text{LSTM}} + N_{\text{SAM}}) + N_{\text{FC}}
@@ -523,9 +518,9 @@ Sommando, dunque, i termini descritti, valutando opportunamente il numero di gra
         \end{xltabular}
     \endgroup
 
-Definita la metodologia seguita e conclusa la campagna di addestramento delle varie versioni della rete neurale, è possibile procedere concretamente alla discussione dei risultati ottenuti, riportati in \ref{sec:appendix_results} all'interno delle \emph{Tabelle} \ref{tab:validation_results}, \ref{tab:test_results} e \ref{tab:global_results}, rappresentative rispettivamente delle sole missioni di validazione, delle sole missioni di test e dell'unione di entrambe. Per ogni loss function considerata, inoltre, si sono realizzati un box plot e uno scatter plot, al fine di mostrare più chiaramente le distribuzioni dei valori di RMSE caratteristiche di ogni versione e di rendere più immediato il confronto.
+Definita la metodologia seguita e conclusa la campagna di addestramento delle varie versioni della rete neurale, è possibile procedere concretamente alla discussione dei risultati ottenuti, riportati in \emph{Appendice} \ref{sec:appendix_results} all'interno delle \emph{Tabelle} \ref{tab:validation_results}, \ref{tab:test_results} e \ref{tab:global_results}, rappresentative rispettivamente delle sole missioni di validazione, delle sole missioni di test e dell'unione di entrambe. Per ogni loss function considerata, inoltre, si sono realizzati un box plot e uno scatter plot, al fine di mostrare più chiaramente le distribuzioni dei valori di RMSE caratteristiche di ogni versione e di rendere più immediato il confronto.
 
-La prima famiglia di configurazioni presa in esame è, naturalmente, quella basata sulla L2 Loss, più vicina all'architettura originaria. Dall'analisi dei dati relativi alla totalità delle missioni di valutazione, contrariamente a quanto ci si sarebbe potuto aspettare, l'incremento della dimensionalità del modello non apporta miglioramenti consistenti né in termini di media né di mediana dell'RMSE, sebbene tendenzialmente diminuisca l'errore associato al 90° percentile, indice di una maggiore robustezza della regressione. Un'eccezione a quanto discusso, si può individuare nella versione v1.2.6, caratterizzata da una riduzione del valor medio di RMSE di circa 0.25 metri e da una distribuzione dell'errore più contenuta, a fronte di un incremento irrisorio del valore di mediana, pari a solo 0.04 metri, rispetto alla v1.1.0. Questa mancanza di vantaggi legati alla maggiore dimensionalità del modello si osserva anche in merito ai due sottogruppi di missioni legati a validazione e test, sebbene per queste ultime i soli valori di mediana risultano essere inferiori rispetto alla configurazione originaria. Alcune considerazioni degne di nota emergono, invece, dal confronto, a pari configurazione, tra l'architettura a due e a tre rami. Nello specifico, sia per le missioni di validazione che per quelle di test si assiste ad un miglioramento dei valori di mediana (in 5/8 coppie per validazione e 7/8 per test) e del 90° percentile (in 6 coppie per test e 8 su 8 per validazione), segnale di una maggiore robustezza e accuratezza del modello. Estendendo il confronto alla totalità delle missioni, si osservano sostanzialmente le medesime tendenze (in 5/8 coppie miglioramento di mediana e P90), con l'aggiunta di una riduzione del valore medio di RMSE, per 6 coppie su 8. 
+La prima famiglia di configurazioni presa in esame è, naturalmente, quella basata sulla L2 Loss, più vicina all'architettura originaria. Dall'analisi dei dati relativi alla totalità delle missioni di valutazione, contrariamente a quanto ci si sarebbe potuto aspettare, l'incremento della dimensionalità del modello non risulta apportare miglioramenti consistenti né in termini di media né di mediana dell'RMSE, sebbene tendenzialmente diminuisca l'errore associato al 90° percentile, indice di una maggiore robustezza della regressione. Un'eccezione a quanto discusso, si può individuare nella versione v1.2.6, caratterizzata da una riduzione del valor medio di RMSE di circa 0.25 metri e da una distribuzione dell'errore più contenuta, a fronte di un incremento irrisorio del valore di mediana, pari a solo 0.04 metri, rispetto alla v1.1.0. Questa mancanza di vantaggi legati alla maggiore dimensionalità del modello si osserva anche in merito ai due sottogruppi di missioni legati a validazione e test, sebbene per queste ultime i valori di mediana risultano essere inferiori rispetto alla configurazione originaria. Alcune considerazioni degne di nota emergono, invece, dal confronto, a pari configurazione, tra l'architettura a due e a tre rami. Nello specifico, sia per le missioni di validazione che per quelle di test si assiste ad un miglioramento dei valori di mediana (in 5/8 coppie per validazione e 7/8 per test) e del 90° percentile (in 6 coppie per test e 8 su 8 per validazione), segnale di una maggiore robustezza e accuratezza del modello. Estendendo il confronto alla totalità delle missioni, si osservano sostanzialmente le medesime tendenze (in 5/8 coppie miglioramento di mediana e P90), con l'aggiunta di una riduzione del valore medio di RMSE, per 6 coppie su 8. 
 
     \begin{figure}[!htb]
 
@@ -549,7 +544,7 @@ La prima famiglia di configurazioni presa in esame è, naturalmente, quella basa
                 
     \end{figure}
 
-Per quanto riguarda le configurazioni basate su una L1 Loss, si osservano generalmente prestazioni comparabili rispetto alla v1, sebbene alcune delle tendenze evidenziate non siano qui così nette. Il miglioramento di media, mediana e 90° percentile dovuto all'aumento del numero di rami della struttura a pari configurazione, infatti, è osservabile in un minor numero di casi a livello globale, rispettivamente 3, 5 e 7 coppie su 8. La medesima tendenza si ripresenta anche per le missioni di validazione e test valutate separatamente. Allo stesso tempo, tuttavia, risulta più consistente il miglioramento delle metriche di valutazione con l'aumento della dimensionalità del modello. Più nel dettaglio, tre configurazioni spiccano su tutte in termini di riduzione del valore di mediana rispetto alla versione di riferimento v2.1.0, ovvero v2.1.5 (-0.25 metri), v2.1.6 (-0.23 metri) e v2.2.5 (-0.33 metri), nonostante tale miglioramento non coinvolga le altre metriche. La v2.1.5 e la v2.2.5, in particolare, presentano dei valori medi più alti di 1.45 metri e 0.40 metri rispetto al riferimento, principalmente a causa del maggior valore assoluto degli outlier presenti nelle missioni di test. Questa conclusione è corroborata anche da quanto mostrato in \emph{Figura} \ref{fig:sp_v2}, in cui le missioni caratterizzate da un RMSE superiore ai 60 metri aumentano rispetto alla v2.1.0. Comportamenti più bilanciati si osservano, invece, per la v2.2.4, che mostra un miglioramento di 0.16 metri per la sola mediana, e la v2.2.6, caratterizzata da una riduzione del valore di media di 0.5 metri. Entrambe queste configurazioni, poi, dimostrano una maggiore robustezza e accuratezza rispetto al riferimento, dato anche il più basso valore del 90° percentile. 
+Per quanto riguarda le configurazioni basate su una L1 Loss, si osservano generalmente prestazioni comparabili rispetto alla v1, sebbene alcune delle tendenze evidenziate non siano qui così nette. Il miglioramento di media, mediana e 90° percentile dovuto all'aumento del numero di rami della struttura a pari configurazione, infatti, è osservabile in un minor numero di casi a livello globale, rispettivamente 3, 5 e 7 coppie su 8. La medesima tendenza si ripresenta anche per le missioni di validazione e test valutate separatamente. Allo stesso tempo, tuttavia, risulta più consistente il miglioramento delle metriche di valutazione con l'aumento della dimensionalità del modello. Più nel dettaglio, tre configurazioni spiccano su tutte in termini di riduzione del valore di mediana rispetto alla versione di riferimento v2.1.0, ovvero v2.1.5 (-0.25 metri), v2.1.6 (-0.23 metri) e v2.2.5 (-0.33 metri), nonostante tale miglioramento non coinvolga le altre metriche. La v2.1.5 e la v2.2.5, in particolare, presentano dei valori medi più alti di 1.45 metri e 0.42 metri rispetto al riferimento, principalmente a causa del maggior valore assoluto degli outlier presenti nelle missioni di test. Questa conclusione è corroborata anche da quanto mostrato in \emph{Figura} \ref{fig:sp_v2}, in cui le missioni caratterizzate da un RMSE superiore ai 60 metri aumentano rispetto alla v2.1.0. Comportamenti più bilanciati si osservano, invece, per la v2.2.4, che mostra un miglioramento di 0.16 metri per la mediana a pari valore medio, e la v2.2.6, caratterizzata da una riduzione del valore di media di 0.5 metri con una mediana invariata. Entrambe queste configurazioni, poi, dimostrano una maggiore robustezza e accuratezza rispetto al riferimento, dato anche il più basso valore del 90° percentile. 
 
     \begin{figure}[!htb]
 
@@ -573,7 +568,7 @@ Per quanto riguarda le configurazioni basate su una L1 Loss, si osservano genera
                 
     \end{figure}
 
-Un comportamento molto differente emerge, invece, per le configurazioni basate sulla LogCosh Loss, in cui solamente la v3.2.4 migliora dal punto di vista di tutte le metriche rispetto alla v3.1.0, sebbene in confronto a quest'ultima una riduzione del 90° percentile sia presente per la quasi totalità delle versioni considerate. Complessivamente, quindi, l'aumento della dimensionalità del modello ne incrementa la robustezza ma non l'accuratezza. Inoltre, non si evidenziano più comportamenti di carattere globale in merito all'uso di due o tre rami, con un miglioramento effettivo registrato solamente per le coppie v3.2.1/v3.1.1, v3.2.4/v3.1.4 e v3.2.7/v3.1.7. Ad ogni modo, è necessario evidenziare che, dal punto di vista prestazione, la v3.2.4 risulta essere la migliore anche in relazione alle versioni già valutate.  
+Un comportamento molto differente emerge, invece, per le configurazioni basate sulla LogCosh Loss, in cui solamente la v3.2.4 migliora dal punto di vista di tutte le metriche rispetto alla v3.1.0, sebbene in confronto a quest'ultima una riduzione del 90° percentile sia presente per la quasi totalità delle versioni considerate. Complessivamente, quindi, l'aumento della dimensionalità del modello ne incrementa la robustezza ma non l'accuratezza. Inoltre, non si evidenziano più comportamenti di carattere globale in merito all'uso di due o tre rami, con un miglioramento effettivo registrato solamente per le coppie v3.2.1/v3.1.1 e v3.2.4/v3.1.4. Ad ogni modo, è necessario evidenziare che, dal punto di vista prestazionale, la v3.2.4 risulta essere complessivamente la migliore in relazione alle versioni basate su loss function di stampo tradizionale, essendo l'unica in grado di garantire valori di tutte le metriche molto bassi.  
 
     \begin{figure}[!htb]
 
@@ -597,9 +592,7 @@ Un comportamento molto differente emerge, invece, per le configurazioni basate s
                 
     \end{figure}
 
-L'ultima classe di configurazioni presa in esame è proprio quella legata alla Lp Norm Loss, che già nella sua versione di base, la v4.1.0, fornisce le migliori prestazioni assolute rispetto a tutte quelle finora valutate. Analogamente alle versioni appartenenti alle famiglie v1 e v2, torna ad essere evidente una tendenza di miglioramento globale in termini di media, per tutte le coppie, e 90° percentile, per 7 coppie su 8, grazie all'aggiunta di un ramo alla rete neurale. Prendendo in considerazione solo le missioni di test, inoltre, anche la mediana mostra la medesima tendenza, con un miglioramento per 6 coppie su 8. Dal punto di vista della dimensionalità, invece, non si osserva un effetivo miglioramento prestazionale a carattere globale, con tendenze opposte per media e mediana, a differenza del 90° percentile che decresce con costanza, anche considerando le missioni di validazione e test separatamente. In generale, quindi, si può dire che le versioni basate su questa specifica loss function sono tutte molto vicine a livello prestazionale, indice di una buona stabilità conferita al modello proprio dalla loss function impiegata, con un livello di robustezza accresciuto dalla maggiore dimensione dello stesso. Infine, si evidenzia che la v4.2.7 effettivamente migliori sotto tutti gli aspetti rispetto alla versione di riferimento, nello specifico di 0.6 metri per la media e 0.06 metri per la mediana. Tuttavia, questo guadagno prestazionale non giustifica l'enorme disparità di parametri del modello tra le due versioni e, pertanto, la versione selezionata al termine di questo processo di valutazione corrisponde proprio alla v4.1.0.
-
-% Integrare nel discorso anche il fatto che in tutte le versioni il 90° percentile è più basso del valore della media
+L'ultima classe di configurazioni presa in esame è proprio quella legata alla Lp Norm Loss, che già nella sua versione di base, la v4.1.0, fornisce le migliori prestazioni assolute rispetto a tutte quelle finora valutate. Analogamente alle versioni appartenenti alle famiglie v1 e v2, torna ad essere evidente una tendenza di miglioramento globale in termini di media, per tutte le coppie, e 90° percentile, per 7 coppie su 8, grazie all'aggiunta di un ramo alla rete neurale. Prendendo in considerazione solo le missioni di test, inoltre, anche la mediana mostra la medesima tendenza, con un miglioramento per 6 coppie su 8. Dal punto di vista della dimensionalità, invece, non si osserva un effettivo miglioramento prestazionale a carattere globale, con tendenze alternate per media e mediana, a differenza del 90° percentile che decresce con costanza, anche considerando le missioni di validazione e test separatamente. In generale, quindi, si può dire che le versioni basate su questa specifica loss function sono tutte molto vicine a livello prestazionale, indice di una buona stabilità conferita al modello proprio dalla funzione impiegata, con un livello di robustezza accresciuto dall'incremento dimensionale dello modello stesso. Infine, si evidenzia che la v4.2.7 effettivamente migliora sotto tutti gli aspetti rispetto alla versione di riferimento della famiglia, nello specifico di 0.6 metri per la media e 0.06 metri per la mediana. Tuttavia, questo guadagno prestazionale non giustifica l'enorme disparità di parametri del modello tra le due configurazioni e, pertanto, la versione selezionata al termine di questo processo di valutazione corrisponde proprio alla v4.1.0. Un'ultima considerazione riguarda il legame tra 90° percentile e media, con la prima che risulta essere più bassa della seconda in tutte le versioni considerate, comportamento mai osservato nelle altre famiglie, a conferma ulteriore della robustezza del modello. 
 
     \begin{figure}[!htb]
 
@@ -623,35 +616,217 @@ L'ultima classe di configurazioni presa in esame è proprio quella legata alla L
                 
     \end{figure}
 
-
-
-
-Considerando congiuntamente le 64 configurazioni, il fattore più incisivo risulta la loss function. A parità di architettura, sulla totalità delle missioni la Lp Norm Loss ottiene il miglior 90° percentile in tutti i 16 confronti, la miglior mediana in 14 e la miglior media in 13. In test fornisce sempre la mediana migliore, mentre sul 90° percentile nessuna loss prevale. Il passaggio da due a tre rami riduce il 90° percentile globale in 25 confronti su 32 e, in test, sia la mediana sia il 90° percentile in 24, con effetti meno netti sulle altre metriche. L'aumento della dimensionalità rispetto alla base di ciascuna famiglia migliora il 90° percentile globale in 47 casi su 60 e la mediana in test in 41, ma il valore medio globale solo in 11. Resta infine un marcato divario tra validazione e test, indice di una limitata capacità di generalizzazione che le variazioni architetturali considerate non risolvono.
-
+Considerando congiuntamente le 64 configurazioni, il fattore più incisivo risulta essere  proprio la loss function, come d'altronde ci si aspettava. A parità di architettura, sulla totalità delle missioni le versioni basate sulla Lp Norm Loss ottengono il più basso 90° percentile in tutti i 16 confronti, la miglior mediana in 14 e la miglior media in 13. In generale, poi, si osserva che il passaggio da due a tre rami incide significativamente solamente sul 90° percentile, riducendolo in 25 casi su 32 per la totalità delle missioni e in 24 per le sole missioni di test. Le restanti metriche, invece, non mostrano tendenze globali così nette, con un miglioramento sistematico della mediana effettivamente presente in 24 casi su 32 unicamente considerando le missioni di test.  Anche l'aumento della dimensionalità del modello rispetto alla base di ciascuna famiglia tende a migliorare a livello globale solo il 90° percentile, nello specifico in 47 casi su 60, mentre la mediana si riduce concretamente solo nelle missioni di test, in 41 casi. Anche in questo caso nulla si evidenzia per la media, molto più soggetta a oscillazioni dovute alla presenza di outlier.
 
 \section{Analisi dettagliata v4.1.0}
 
-Volendo esaminare nello specifico il comportamento della configurazione prescelta al termine dell'analisi comparativa effettuata, si propongono nel seguito dei grafici rappresentativi dell'errore esistente tra la traiettoria ottenuta tramite sommatoria degli spostamenti stimati dalla rete neurale e quella generata sulla base delle informazioni GNSS. Per ognuna, inoltre, si rappresenta anche l'evoluzione dell'errore per ogni secondo, in modo tale da poterne valutare nel dettaglio come si arriva al valore finale. 
+Volendo esaminare nel dettaglio il comportamento della configurazione prescelta al termine dell'analisi comparativa effettuata, si propongono nel seguito dei grafici rappresentativi dell'errore esistente tra la traiettoria ottenuta tramite sommatoria degli spostamenti stimati dalla rete neurale e quella generata sulla base delle informazioni GNSS. 
+
+Da questi, si evince chiaramente la differenza prestazionale tra le missioni di validazione e quelle di test, con le prime caratterizzate da una differenza mediamente sempre molto ridotta, ad eccezione di alcune ripetizioni della traiettoria 5. Tuttavia, anche in questi pochi casi, la rete neurale dimostra di riuscire a elaborare correttamente i dati, mantenendo sempre un buon livello di attinenza con la forma della rotta ideale; l'errore, infatti, si accumula prevalentemente in precisi istanti temporali, come si può osservare chiaramente negli esempi riportati in \emph{Figura} xx. Per quanto riguarda le missioni di test, sebbene in generale il comportamento non si discosti significativamente da quello già evidenziato, si osservano alcuni casi effettivamente critici, prevalentemente legati alla traiettoria T4. Come si può osservare in \emph{Figura} xx, infatti, la rete neurale tende ad accumulare errore già nelle primissime fasi di navigazione, indice di una difficoltà nel comprendere la forma della rotta dai soli dati forniti. È curioso notare, però, che dopo questo primo momento di difficoltà la regressione tende a stabilizzarsi, mantenendo un valore pressoché costante dell'errore.
+
+Al di là di queste considerazioni generali, per valutare al meglio le prestazioni di questa versione della rete neurale, è necessario confrontare i valori di RMSE e di errore assoluto sulla posizione finale ottenuti con quelli della v1.1.0. Come già dimostrato in \emph{Tabella} \ref{tab:v1.1.0_results}, infatti, questa implementazione della NavNet è in grado di garantire delle prestazioni paragonabili, se non addirittura superiori, rispetto a quelle indicate nella pubblicazione originaria e, pertanto, rappresenta un ottimo punto di riferimento per la valutazione della versione v4.1.0. All'interno della \emph{Tabella} \ref{tab:v4.1.0_results}, oltre ai valori delle metriche di valutazione, si sono riportate anche le percentuali di miglioramento rispetto al riferimento, in modo tale da avere una visualizzazione più chiara della sua reale entità. In generale, dai dati riportati emerge la chiara conferma di quanto finora discusso, con poche missioni caratterizzate da un errore nettamente superiore rispetto alle restanti e, pertanto, molto impattanti sulla media complessiva. Ad ogni modo la v4.1.0 mostra un costante miglioramento rispetto al riferimento, in particolar modo per le missioni di test, indice di una maggiore capacità di generalizzazione del modello, che riesce a comprendere correttamente la forma della traiettoria anche in presenza di dati mai visti durante l'addestramento. Fanno eccezione unicamente le missioni 4 e T4, caratterizzate da un RMSE superiore di 0.77 metri e 4.86 metri, rispettivamente, rispetto alla v1.1.0.
+
+\begingroup
+    \footnotesize
+    \keepXColumns
+    \renewcommand{\arraystretch}{1.5}
+    \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X|}}
+
+        \caption{Confronto delle prestazioni tra il modello selezionato (v4.1.0) e il riferimento (v1.1.0): singole traiettorie e medie di gruppo}
+        \label{tab:v4.1.0_results} \\
+        \hline
+        \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+        & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+        \hline
+        \endfirsthead
+
+        \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
+        \hline
+        \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+        & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+        \hline
+        \endhead
+
+        \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
+        \endfoot
+
+        \hline \endlastfoot
+
+        % ---------- Singole traiettorie ----------
+        \multicolumn{5}{|c|}{\textit{Singole traiettorie}} \\
+        \hline
+        0  & 1.5103  & 2.6774  & 1.0244  & 1.2250  \\
+        1  & 1.5800  & 2.6677  & 1.3785  & 2.0057  \\
+        2  & 1.4904  & 1.3725  & 1.1011  & 1.6183  \\
+        3  & 1.6129  & 2.7352  & 1.4999  & 2.9062  \\
+        4  & 2.0162  & 2.6654  & 2.7881  & 4.3676  \\
+        5  & 2.8858  & 5.9245  & 1.4766  & 2.3390  \\
+        T1 & 2.7136  & 5.0176  & 1.1192  & 1.7809  \\
+        T2 & 11.0538 & 18.1514 & 2.5926  & 3.3173  \\
+        T3 & 4.0554  & 7.7084  & 2.2610  & 3.3232  \\
+        T4 & 50.0106 & 56.8694 & 54.8744 & 61.1949 \\
+        \hline\hline
+
+        % ---------- Medie ----------
+        \multicolumn{5}{|c|}{\textit{Medie per gruppo}} \\
+        \hline
+        \rowcolor{gray!15} validazione & 2.1382  & 3.1640  & 1.8033 (-15.66\%) & 2.5916 (-18.09\%) \\
+        \rowcolor{gray!15} test        & 16.9583 & 21.9367 & 15.2118 (-10.30\%) & 17.4041 (-20.66\%) \\
+        \rowcolor{gray!15} globale     & 6.6982  & 8.9402  & 5.9290 (-11.48\%) & 7.1493 (-20.03\%) \\
+
+    \end{xltabular}
+\endgroup
+
+\newpage
+
+\begingroup
+    \footnotesize
+    \keepXColumns
+    \renewcommand{\arraystretch}{1.5}
+    \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X|}}
+
+        \caption{Confronto delle prestazioni tra il modello selezionato (v4.1.0) e il riferimento (v1.1.0): singole traiettorie e medie di gruppo}
+        \label{tab:v4.1.0_results} \\
+        \hline
+        \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+        & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+        \hline
+        \endfirsthead
+
+        \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
+        \hline
+        \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+        & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+        \hline
+        \endhead
+
+        \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
+        \endfoot
+
+        \hline \endlastfoot
+
+        % ---------- Singole traiettorie ----------
+        0  & 1.5103  & 2.6774  & 1.0244  & 1.2250  \\
+        1  & 1.5800  & 2.6677  & 1.3785  & 2.0057  \\
+        2  & 1.4904  & 1.3725  & 1.1011  & 1.6183  \\
+        3  & 1.6129  & 2.7352  & 1.4999  & 2.9062  \\
+        4  & 2.0162  & 2.6654  & 2.7881  & 4.3676  \\
+        5  & 2.8858  & 5.9245  & 1.4766  & 2.3390  \\
+        T1 & 2.7136  & 5.0176  & 1.1192  & 1.7809  \\
+        T2 & 11.0538 & 18.1514 & 2.5926  & 3.3173  \\
+        T3 & 4.0554  & 7.7084  & 2.2610  & 3.3232  \\
+        T4 & 50.0106 & 56.8694 & 54.8744 & 61.1949 \\
+        \hline
+
+        % ---------- Riga di separazione colorata ----------
+        \rowcolor{gray!20}
+        \multicolumn{5}{|c|}{\textbf{Medie per gruppo}} \\
+        \hline
+
+        % ---------- Medie ----------
+        validazione & 2.1382  & 3.1640  & 1.8033 (-15.66\%)  & 2.5916 (-18.09\%) \\
+        test        & 16.9583 & 21.9367 & 15.2118 (-10.30\%) & 17.4041 (-20.66\%) \\
+        globale     & 6.6982  & 8.9402  & 5.9290 (-11.48\%)  & 7.1493 (-20.03\%) \\
+
+    \end{xltabular}
+\endgroup
+
+\newpage
+
+    \begingroup
+        \footnotesize
+        \keepXColumns
+        \renewcommand{\arraystretch}{1.5}
+        %\begin{xltabular}{\textwidth}{|*{5}{>{\centering\arraybackslash}X|}}
+        \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X|}}
+
+            \caption{Analisi comparativa delle prestazioni tra il modello selezionato (v4.1.0) e il riferimento (v1.1.0)}
+            \label{tab:v4.1.0_results} \\
+            \hline
+            \multirow{2}{*}{\textbf{ID traiettoria}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+            & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+            \hline
+            \endfirsthead
+
+            \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
+            \hline
+            \multirow{2}{*}{\textbf{ID traiettoria}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+            & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+            \hline
+            \endhead
+
+            \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
+            \endfoot
+
+            \hline \endlastfoot
+
+            0 & 1.5103 & 2.6774 & 1.0244 & 1.2250 \\
+            1 & 1.5800 & 2.6677 & 1.3785 & 2.0057 \\
+            2 & 1.4904 & 1.3725 & 1.1011 & 1.6183 \\
+            3 & 1.6129 & 2.7352 & 1.4999 & 2.9062 \\
+            4 & 2.0162 & 2.6654 & 2.7881 & 4.3676 \\
+            5 & 2.8858 & 5.9245 & 1.4766 & 2.3390 \\
+            T1 & 2.7136 & 5.0176 & 1.1192 & 1.7809 \\
+            T2 & 11.0538 & 18.1514 & 2.5926 & 3.3173 \\
+            T3 & 4.0554 & 7.7084 & 2.2610 & 3.3232 \\
+            T4 & 50.0106 & 56.8694 & 54.8744 & 61.1949 \\
+
+        \end{xltabular}
+    \endgroup
+
+    \begingroup
+        \footnotesize
+        \keepXColumns
+        \renewcommand{\arraystretch}{1.5}
+        %\begin{xltabular}{\textwidth}{|*{5}{>{\centering\arraybackslash}X|}}
+        \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X|}}
+
+            \caption{Confronto prestazioni medie tra v1.1.0 e v4.1.0}
+            \label{tab:v4.1.0_vs_v1.1.0} \\
+            \hline
+            \multirow{2}{*}{\textbf{Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+            & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+            \hline
+            \endfirsthead
+
+            \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
+            \hline
+            \multirow{2}{*}{\textbf{Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+            & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+            \hline
+            \endhead
+
+            \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
+            \endfoot
+
+            \hline \endlastfoot
+
+            validazione & 2.1382 & 3.1640 & 1.8033 (-15.66\%) & 2.5916 (-18.09\%) \\
+            test        & 16.9583 & 21.9367 & 15.2118 (-10.30\%) & 17.4041 (-20.66\%)\\
+            globale     & 6.6982 & 8.9402 & 5.9290 (-11.48\%) & 7.1493 (-20.03\%)\\
+
+        \end{xltabular}
+    \endgroup
 
     \begin{figure}[!htb]
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione 0-4]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 2 - Missione 0-4]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_2.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_3.pdf}%
-                }\hfill
-            \subfloat[Scatter plot]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_4.pdf}%
-                }\\
 
+        \subfloat[Percorso 3 - Missione 0-4]{%
+            \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_3.pdf}%
+            }\hfill
+        \subfloat[Percorso 4 - Missione 0-4]{%
+            \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_4.pdf}%
+            }\\
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
+        \caption{Confronto tra traiettoria reale e traiettoria stimata per la missione 0-4}
         \label{fig:trajectories_0}
                 
     \end{figure}
@@ -660,20 +835,20 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione 1-1A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 2 - Missione 1-1A]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_2.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 3 - Missione 1-1A]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_3.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 4 - Missione 1-1A]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_4.pdf}%
                 }\\
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
+        \caption{Confronto tra traiettoria reale e traiettoria stimata per missione 1-1A}
         \label{fig:trajectories_1}
                 
     \end{figure}
@@ -682,16 +857,16 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione 2-15C]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 2 - Missione 2-15C]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_2.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 3 - Missione 2-15C]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_3.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 4 - Missione 2-15C]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_4.pdf}%
                 }\\
 
@@ -704,16 +879,16 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione 3-7A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 2 - Missione 3-7A]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_2.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 3 - Missione 3-7A]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_3.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 4 - Missione 3-7A]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_4.pdf}%
                 }\\
 
@@ -726,16 +901,16 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione 4-6A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 2 - Missione 4-6A]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_2.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 3 - Missione 4-6A]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_3.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 4 - Missione 4-6A]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_4.pdf}%
                 }\\
 
@@ -748,16 +923,16 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione 5-10C]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 2 - Missione 5-10C]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_2.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 3 - Missione 5-10C]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_3.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 4 - Missione 5-10C]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_4.pdf}%
                 }\\
 
@@ -770,16 +945,16 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione T1-A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'A')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 1 - Missione T1-B]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'B')_Percorso_1.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 1 - Missione T1-C]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'C')_Percorso_1.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 1 - Missione T1-D]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'D')_Percorso_1.pdf}%
                 }\\
 
@@ -792,16 +967,16 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione T2-A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'A')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 1 - Missione T2-B]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'B')_Percorso_1.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 1 - Missione T2-C]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'C')_Percorso_1.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 1 - Missione T2-D]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'D')_Percorso_1.pdf}%
                 }\\
 
@@ -814,16 +989,16 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione T3-A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'A')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 1 - Missione T3-B]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'B')_Percorso_1.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 1 - Missione T3-C]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'C')_Percorso_1.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 1 - Missione T3-D]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'D')_Percorso_1.pdf}%
                 }\\
 
@@ -836,16 +1011,16 @@ Volendo esaminare nello specifico il comportamento della configurazione prescelt
 
         \centering
 
-        \subfloat[Box plot]{%
+        \subfloat[Percorso 1 - Missione T4-A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'A')_Percorso_1.pdf}%
                 }\hfill
-        \subfloat[Range plot]{%
+        \subfloat[Percorso 1 - Missione T4-B]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'B')_Percorso_1.pdf}%
                 }\\
-        \subfloat[Scatter plot]{%
+        \subfloat[Percorso 1 - Missione T4-C]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'C')_Percorso_1.pdf}%
                 }\hfill
-            \subfloat[Scatter plot]{%
+            \subfloat[Percorso 1 - Missione T4-D]{%
                 \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'D')_Percorso_1.pdf}%
                 }\\
 
