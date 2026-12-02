@@ -2039,13 +2039,13 @@ class PostProcessing:
         fig, ax = plt.subplots(figsize=(10, 6))
 
         # Linea continua dell'errore + triangolini (marker pieni con bordo scuro) negli istanti di aggiornamento
-        ax.plot(time, err, color='blue', linewidth=1.5, linestyle='-', label='Position error')
+        ax.plot(time, err, color='blue', linewidth=1.2, linestyle='-', label='Position error')
         ax.plot(time[update_idx], err[update_idx], linestyle='none', marker='^', markersize=6,
                 markerfacecolor='blue',
-                markeredgecolor='black', markeredgewidth=0.6, zorder=3, label='NavNet update')
+                markeredgecolor='blue', markeredgewidth=0.4, zorder=3, label='NavNet update')
 
         # Definizione parametri grafico
-        ax.set_title(title, fontdict=self.title_font, loc="center", pad=10)
+        #ax.set_title(title, fontdict=self.title_font, loc="center", pad=10)
         ax.set_xlabel('Time [s]', fontdict=self.axis_font)
         ax.set_ylabel('Position Error [m]', fontdict=self.axis_font)
         ax.legend()

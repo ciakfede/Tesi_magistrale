@@ -620,137 +620,26 @@ Considerando congiuntamente le 64 configurazioni, il fattore più incisivo risul
 
 \section{Analisi dettagliata v4.1.0}
 
-Volendo esaminare nel dettaglio il comportamento della configurazione prescelta al termine dell'analisi comparativa effettuata, si propongono nel seguito dei grafici rappresentativi dell'errore esistente tra la traiettoria ottenuta tramite sommatoria degli spostamenti stimati dalla rete neurale e quella generata sulla base delle informazioni GNSS. 
+Volendo esaminare nel dettaglio il comportamento della configurazione prescelta al termine dell'analisi comparativa, si propongono nel seguito dei grafici rappresentativi delle differenze tra le traiettorie ricavate mediante sommatoria degli spostamenti stimati dalla rete neurale e quelle derivanti dalle informazioni GNSS. Da questi, si evince chiaramente la differenza prestazionale tra le missioni di validazione e quelle di test, con le prime caratterizzate da una discrepanza mediamente sempre molto ridotta, seppur con alcune eccezioni legate alla traiettoria 5. Tuttavia, anche in questi pochi casi, la rete neurale dimostra di riuscire a elaborare correttamente i dati, mantenendo sempre un buon livello di attinenza con la forma della rotta ideale; l'errore, infatti, si accumula prevalentemente in precisi istanti temporali, come si può osservare chiaramente negli esempi riportati in \emph{Figura} \ref{fig:error_evolution}. Per quanto riguarda le missioni di test, sebbene in generale il comportamento non si discosti significativamente da quello già evidenziato, si osservano alcuni casi effettivamente critici, prevalentemente legati alla traiettoria T4. Come si può osservare in \emph{Figura} \ref{fig:trajectories_T4}, infatti, la rete neurale tende ad accumulare errore già nelle primissime fasi di navigazione, indice di una difficoltà nel comprendere la forma della rotta dai soli dati forniti. È curioso notare, però, che dopo questo primo momento di difficoltà la regressione tende a stabilizzarsi, mantenendo un valore pressoché costante dell'errore.
 
-Da questi, si evince chiaramente la differenza prestazionale tra le missioni di validazione e quelle di test, con le prime caratterizzate da una differenza mediamente sempre molto ridotta, ad eccezione di alcune ripetizioni della traiettoria 5. Tuttavia, anche in questi pochi casi, la rete neurale dimostra di riuscire a elaborare correttamente i dati, mantenendo sempre un buon livello di attinenza con la forma della rotta ideale; l'errore, infatti, si accumula prevalentemente in precisi istanti temporali, come si può osservare chiaramente negli esempi riportati in \emph{Figura} xx. Per quanto riguarda le missioni di test, sebbene in generale il comportamento non si discosti significativamente da quello già evidenziato, si osservano alcuni casi effettivamente critici, prevalentemente legati alla traiettoria T4. Come si può osservare in \emph{Figura} xx, infatti, la rete neurale tende ad accumulare errore già nelle primissime fasi di navigazione, indice di una difficoltà nel comprendere la forma della rotta dai soli dati forniti. È curioso notare, però, che dopo questo primo momento di difficoltà la regressione tende a stabilizzarsi, mantenendo un valore pressoché costante dell'errore.
+Al di là di queste considerazioni generali, per valutare al meglio le prestazioni di questa versione della rete neurale, è necessario confrontare i valori di RMSE e di errore assoluto sulla posizione finale ottenuti con quelli della v1.1.0. Come già dimostrato in \emph{Tabella} \ref{tab:v1.1.0_results}, infatti, questa implementazione della NavNet è in grado di garantire delle prestazioni paragonabili, se non addirittura superiori, rispetto a quelle indicate nella pubblicazione originaria e, pertanto, rappresenta un ottimo punto di riferimento per la valutazione della versione v4.1.0. All'interno della \emph{Tabella} \ref{tab:v4.1.0_results}, oltre ai valori delle metriche di valutazione, si sono riportate anche le percentuali di miglioramento rispetto al riferimento, in modo tale da avere una visualizzazione più immediata della sua reale entità. In generale, dai dati riportati emerge la conferma di quanto finora discusso, con poche missioni caratterizzate da un errore nettamente superiore rispetto alle restanti e, pertanto, molto impattanti sulla media complessiva. Ad ogni modo, la v4.1.0 mostra un costante miglioramento rispetto al riferimento, in particolar modo per le missioni di test, indice di una maggiore capacità di generalizzazione del modello, che riesce a comprendere correttamente la forma della traiettoria anche in presenza di dati mai visti durante l'addestramento. Fanno eccezione unicamente le missioni 4 e T4, caratterizzate da un RMSE superiore di 0.77 metri e 4.86 metri, rispettivamente, in confronto alla v1.1.0.
 
-Al di là di queste considerazioni generali, per valutare al meglio le prestazioni di questa versione della rete neurale, è necessario confrontare i valori di RMSE e di errore assoluto sulla posizione finale ottenuti con quelli della v1.1.0. Come già dimostrato in \emph{Tabella} \ref{tab:v1.1.0_results}, infatti, questa implementazione della NavNet è in grado di garantire delle prestazioni paragonabili, se non addirittura superiori, rispetto a quelle indicate nella pubblicazione originaria e, pertanto, rappresenta un ottimo punto di riferimento per la valutazione della versione v4.1.0. All'interno della \emph{Tabella} \ref{tab:v4.1.0_results}, oltre ai valori delle metriche di valutazione, si sono riportate anche le percentuali di miglioramento rispetto al riferimento, in modo tale da avere una visualizzazione più chiara della sua reale entità. In generale, dai dati riportati emerge la chiara conferma di quanto finora discusso, con poche missioni caratterizzate da un errore nettamente superiore rispetto alle restanti e, pertanto, molto impattanti sulla media complessiva. Ad ogni modo la v4.1.0 mostra un costante miglioramento rispetto al riferimento, in particolar modo per le missioni di test, indice di una maggiore capacità di generalizzazione del modello, che riesce a comprendere correttamente la forma della traiettoria anche in presenza di dati mai visti durante l'addestramento. Fanno eccezione unicamente le missioni 4 e T4, caratterizzate da un RMSE superiore di 0.77 metri e 4.86 metri, rispettivamente, rispetto alla v1.1.0.
-
-\begingroup
-    \footnotesize
-    \keepXColumns
-    \renewcommand{\arraystretch}{1.5}
-    \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X|}}
-
-        \caption{Confronto delle prestazioni tra il modello selezionato (v4.1.0) e il riferimento (v1.1.0): singole traiettorie e medie di gruppo}
-        \label{tab:v4.1.0_results} \\
-        \hline
-        \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
-        & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
-        \hline
-        \endfirsthead
-
-        \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
-        \hline
-        \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
-        & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
-        \hline
-        \endhead
-
-        \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
-        \endfoot
-
-        \hline \endlastfoot
-
-        % ---------- Singole traiettorie ----------
-        \multicolumn{5}{|c|}{\textit{Singole traiettorie}} \\
-        \hline
-        0  & 1.5103  & 2.6774  & 1.0244  & 1.2250  \\
-        1  & 1.5800  & 2.6677  & 1.3785  & 2.0057  \\
-        2  & 1.4904  & 1.3725  & 1.1011  & 1.6183  \\
-        3  & 1.6129  & 2.7352  & 1.4999  & 2.9062  \\
-        4  & 2.0162  & 2.6654  & 2.7881  & 4.3676  \\
-        5  & 2.8858  & 5.9245  & 1.4766  & 2.3390  \\
-        T1 & 2.7136  & 5.0176  & 1.1192  & 1.7809  \\
-        T2 & 11.0538 & 18.1514 & 2.5926  & 3.3173  \\
-        T3 & 4.0554  & 7.7084  & 2.2610  & 3.3232  \\
-        T4 & 50.0106 & 56.8694 & 54.8744 & 61.1949 \\
-        \hline\hline
-
-        % ---------- Medie ----------
-        \multicolumn{5}{|c|}{\textit{Medie per gruppo}} \\
-        \hline
-        \rowcolor{gray!15} validazione & 2.1382  & 3.1640  & 1.8033 (-15.66\%) & 2.5916 (-18.09\%) \\
-        \rowcolor{gray!15} test        & 16.9583 & 21.9367 & 15.2118 (-10.30\%) & 17.4041 (-20.66\%) \\
-        \rowcolor{gray!15} globale     & 6.6982  & 8.9402  & 5.9290 (-11.48\%) & 7.1493 (-20.03\%) \\
-
-    \end{xltabular}
-\endgroup
-
-\newpage
-
-\begingroup
-    \footnotesize
-    \keepXColumns
-    \renewcommand{\arraystretch}{1.5}
-    \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X|}}
-
-        \caption{Confronto delle prestazioni tra il modello selezionato (v4.1.0) e il riferimento (v1.1.0): singole traiettorie e medie di gruppo}
-        \label{tab:v4.1.0_results} \\
-        \hline
-        \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
-        & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
-        \hline
-        \endfirsthead
-
-        \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
-        \hline
-        \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
-        & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
-        \hline
-        \endhead
-
-        \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
-        \endfoot
-
-        \hline \endlastfoot
-
-        % ---------- Singole traiettorie ----------
-        0  & 1.5103  & 2.6774  & 1.0244  & 1.2250  \\
-        1  & 1.5800  & 2.6677  & 1.3785  & 2.0057  \\
-        2  & 1.4904  & 1.3725  & 1.1011  & 1.6183  \\
-        3  & 1.6129  & 2.7352  & 1.4999  & 2.9062  \\
-        4  & 2.0162  & 2.6654  & 2.7881  & 4.3676  \\
-        5  & 2.8858  & 5.9245  & 1.4766  & 2.3390  \\
-        T1 & 2.7136  & 5.0176  & 1.1192  & 1.7809  \\
-        T2 & 11.0538 & 18.1514 & 2.5926  & 3.3173  \\
-        T3 & 4.0554  & 7.7084  & 2.2610  & 3.3232  \\
-        T4 & 50.0106 & 56.8694 & 54.8744 & 61.1949 \\
-        \hline
-
-        % ---------- Riga di separazione colorata ----------
-        \rowcolor{gray!20}
-        \multicolumn{5}{|c|}{\textbf{Medie per gruppo}} \\
-        \hline
-
-        % ---------- Medie ----------
-        validazione & 2.1382  & 3.1640  & 1.8033 (-15.66\%)  & 2.5916 (-18.09\%) \\
-        test        & 16.9583 & 21.9367 & 15.2118 (-10.30\%) & 17.4041 (-20.66\%) \\
-        globale     & 6.6982  & 8.9402  & 5.9290 (-11.48\%)  & 7.1493 (-20.03\%) \\
-
-    \end{xltabular}
-\endgroup
-
-\newpage
+    \vspace{1.1cm}
 
     \begingroup
         \footnotesize
         \keepXColumns
-        \renewcommand{\arraystretch}{1.5}
-        %\begin{xltabular}{\textwidth}{|*{5}{>{\centering\arraybackslash}X|}}
+        \renewcommand{\arraystretch}{1.8}
         \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X|}}
 
-            \caption{Analisi comparativa delle prestazioni tra il modello selezionato (v4.1.0) e il riferimento (v1.1.0)}
-            \label{tab:v4.1.0_results} \\
-            \hline
-            \multirow{2}{*}{\textbf{ID traiettoria}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
-            & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+            \caption{Confronto delle prestazioni tra il modello selezionato (v4.1.0) e il riferimento (v1.1.0): singole traiettorie e medie di gruppo}
+            \label{tab:v4.1.0_results} \\[0.7cm]
             \hline
             \endfirsthead
 
             \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
             \hline
-            \multirow{2}{*}{\textbf{ID traiettoria}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+            \multirow{2}{*}{\textbf{ID / Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
             & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
             \hline
             \endhead
@@ -760,50 +649,35 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
 
             \hline \endlastfoot
 
-            0 & 1.5103 & 2.6774 & 1.0244 & 1.2250 \\
-            1 & 1.5800 & 2.6677 & 1.3785 & 2.0057 \\
-            2 & 1.4904 & 1.3725 & 1.1011 & 1.6183 \\
-            3 & 1.6129 & 2.7352 & 1.4999 & 2.9062 \\
-            4 & 2.0162 & 2.6654 & 2.7881 & 4.3676 \\
-            5 & 2.8858 & 5.9245 & 1.4766 & 2.3390 \\
-            T1 & 2.7136 & 5.0176 & 1.1192 & 1.7809 \\
-            T2 & 11.0538 & 18.1514 & 2.5926 & 3.3173 \\
-            T3 & 4.0554 & 7.7084 & 2.2610 & 3.3232 \\
+            % ---------- Sottoblocco 1: singole traiettorie ----------
+            \rowcolor{gray!15} \multicolumn{5}{|c|}{\textbf{\textit{Singole traiettorie}}} \\* \hline
+            \multirow{2}{*}{\textbf{ID}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
+            & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
+            \hline
+            0  & 1.5103  & 2.6774  & 1.0244  & 1.2250  \\
+            1  & 1.5800  & 2.6677  & 1.3785  & 2.0057  \\
+            2  & 1.4904  & 1.3725  & 1.1011  & 1.6183  \\
+            3  & 1.6129  & 2.7352  & 1.4999  & 2.9062  \\
+            4  & 2.0162  & 2.6654  & 2.7881  & 4.3676  \\
+            5  & 2.8858  & 5.9245  & 1.4766  & 2.3390  \\
+            T1 & 2.7136  & 5.0176  & 1.1192  & 1.7809  \\
+            T2 & 11.0538 & 18.1514 & 2.5926  & 3.3173  \\
+            T3 & 4.0554  & 7.7084  & 2.2610  & 3.3232  \\
             T4 & 50.0106 & 56.8694 & 54.8744 & 61.1949 \\
-
-        \end{xltabular}
-    \endgroup
-
-    \begingroup
-        \footnotesize
-        \keepXColumns
-        \renewcommand{\arraystretch}{1.5}
-        %\begin{xltabular}{\textwidth}{|*{5}{>{\centering\arraybackslash}X|}}
-        \begin{xltabular}{\textwidth}{|>{\centering\arraybackslash}X|*{2}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X|}}
-
-            \caption{Confronto prestazioni medie tra v1.1.0 e v4.1.0}
-            \label{tab:v4.1.0_vs_v1.1.0} \\
             \hline
+
+            % ---------- Spazio bianco tra i due sottoblocchi ----------
+            \multicolumn{5}{c}{\rule{0pt}{8ex}} \\*
+
+            % ---------- Sottoblocco 2: medie per gruppo ----------
+            \hline
+            \rowcolor{gray!15} \multicolumn{5}{|c|}{\textbf{\textit{Medie per gruppo}}} \\* \hline
             \multirow{2}{*}{\textbf{Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
             & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
             \hline
-            \endfirsthead
-
-            \multicolumn{5}{|c|}{{Continua dalla pagina precedente}} \\
-            \hline
-            \multirow{2}{*}{\textbf{Gruppo}} & \multicolumn{2}{c|}{\textbf{v1.1.0}} & \multicolumn{2}{c|}{\textbf{v4.1.0}} \\* \cline{2-5}
-            & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} & \textbf{RMSE [m]} & $\mathbf{\Delta_{\text{pos}}}$ \textbf{[m]} \\
-            \hline
-            \endhead
-
-            \hline \multicolumn{5}{|r|}{{Continua nella pagina successiva}} \\ \hline
-            \endfoot
-
-            \hline \endlastfoot
-
-            validazione & 2.1382 & 3.1640 & 1.8033 (-15.66\%) & 2.5916 (-18.09\%) \\
-            test        & 16.9583 & 21.9367 & 15.2118 (-10.30\%) & 17.4041 (-20.66\%)\\
-            globale     & 6.6982 & 8.9402 & 5.9290 (-11.48\%) & 7.1493 (-20.03\%)\\
+            validazione & 2.1382  & 3.1640  & 1.8033 (-15.66\%) & 2.5916 (-18.09\%) \\
+            test        & 16.9583 & 21.9367 & 15.2118 (-10.30\%) & 17.4041 (-20.66\%) \\
+            globale     & 6.6982  & 8.9402  & 5.9290 (-11.48\%) & 7.1493 (-20.03\%) \\
 
         \end{xltabular}
     \endgroup
@@ -817,23 +691,18 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
                 }\hfill
         \subfloat[Percorso 2 - Missione 0-4]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_2.pdf}%
-                }\\
+                }\\[0.5cm]
 
         \subfloat[Percorso 3 - Missione 0-4]{%
             \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_3.pdf}%
             }\hfill
         \subfloat[Percorso 4 - Missione 0-4]{%
             \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('0', '4')_Percorso_4.pdf}%
-            }\\
+            }\\[0.3cm]
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata per la missione 0-4}
-        \label{fig:trajectories_0}
-                
-    \end{figure}
+        \caption{Confronto tra traiettorie per la missione 0-4}
 
-    \begin{figure}[!htb]
-
-        \centering
+        \vspace{1.1cm}
 
         \subfloat[Percorso 1 - Missione 1-1A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_1.pdf}%
@@ -841,20 +710,34 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
         \subfloat[Percorso 2 - Missione 1-1A]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_2.pdf}%
                 }\\
-        \subfloat[Percorso 3 - Missione 1-1A]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_3.pdf}%
-                }\hfill
-            \subfloat[Percorso 4 - Missione 1-1A]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_4.pdf}%
-                }\\
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata per missione 1-1A}
-        \label{fig:trajectories_1}
+        \label{fig:trajectories_0}
                 
     \end{figure}
 
     \begin{figure}[!htb]
 
+        %\ContinuedFloat
+        \setcounter{subfigure}{2}
+        \centering
+
+        \subfloat[Percorso 3 - Missione 1-1A]{%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_3.pdf}%
+                }\hfill
+            \subfloat[Percorso 4 - Missione 1-1A]{%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('1', '1A')_Percorso_4.pdf}%
+                }\\[0.3cm]
+
+        \caption{Confronto tra traiettorie per la missione 1-1A}
+        \label{fig:trajectories_1}
+                
+    \end{figure}
+
+    \vspace{-0.7cm}
+
+    \begin{figure}[!htb]
+
+        %\ContinuedFloat
         \centering
 
         \subfloat[Percorso 1 - Missione 2-15C]{%
@@ -862,15 +745,15 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
                 }\hfill
         \subfloat[Percorso 2 - Missione 2-15C]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_2.pdf}%
-                }\\
+                }\\[0.5cm]
         \subfloat[Percorso 3 - Missione 2-15C]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_3.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_3.pdf}%
                 }\hfill
             \subfloat[Percorso 4 - Missione 2-15C]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_4.pdf}%
-                }\\
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('2', '15C')_Percorso_4.pdf}%
+                }\\[0.3cm]
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
+        \caption{Confronto tra traiettorie per la missione 2-15C}
         \label{fig:trajectories_2}
                 
     \end{figure}
@@ -884,22 +767,19 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
                 }\hfill
         \subfloat[Percorso 2 - Missione 3-7A]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_2.pdf}%
-                }\\
+                }\\[0.5cm]
         \subfloat[Percorso 3 - Missione 3-7A]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_3.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_3.pdf}%
                 }\hfill
             \subfloat[Percorso 4 - Missione 3-7A]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_4.pdf}%
-                }\\
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('3', '7A')_Percorso_4.pdf}%
+                }\\[0.3cm]
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
-        \label{fig:trajectories_3}
-                
-    \end{figure}
+        \caption{Confronto tra traiettorie per la missione 3-7A}
 
-    \begin{figure}[!htb]
+        \vspace{1.1cm}
 
-        \centering
+        \setcounter{subfigure}{0}
 
         \subfloat[Percorso 1 - Missione 4-6A]{%
                 \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_1.pdf}%
@@ -907,17 +787,29 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
         \subfloat[Percorso 2 - Missione 4-6A]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_2.pdf}%
                 }\\
+
+        \label{fig:trajectories_3}
+                
+    \end{figure}
+
+    \begin{figure}[!htb]
+
+        \centering
+        \setcounter{subfigure}{2}
+
         \subfloat[Percorso 3 - Missione 4-6A]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_3.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_3.pdf}%
                 }\hfill
             \subfloat[Percorso 4 - Missione 4-6A]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_4.pdf}%
-                }\\
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('4', '6A')_Percorso_4.pdf}%
+                }\\[0.3cm]
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
+        \caption{Confronto tra traiettorie per la missione 4-6A}
         \label{fig:trajectories_4}
                 
     \end{figure}
+
+    \vspace{-0.7cm}
 
     \begin{figure}[!htb]
 
@@ -928,15 +820,15 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
                 }\hfill
         \subfloat[Percorso 2 - Missione 5-10C]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_2.pdf}%
-                }\\
+                }\\[0.5cm]
         \subfloat[Percorso 3 - Missione 5-10C]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_3.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_3.pdf}%
                 }\hfill
             \subfloat[Percorso 4 - Missione 5-10C]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_4.pdf}%
-                }\\
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('5', '10C')_Percorso_4.pdf}%
+                }\\[0.3cm]
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
+        \caption{Confronto tra traiettorie per la missione 5-10C}
         \label{fig:trajectories_5}
                 
     \end{figure}
@@ -950,15 +842,27 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
                 }\hfill
         \subfloat[Percorso 1 - Missione T1-B]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'B')_Percorso_1.pdf}%
-                }\\
+                }\\[0.5cm]
         \subfloat[Percorso 1 - Missione T1-C]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'C')_Percorso_1.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'C')_Percorso_1.pdf}%
                 }\hfill
             \subfloat[Percorso 1 - Missione T1-D]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'D')_Percorso_1.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T1', 'D')_Percorso_1.pdf}%
+                }\\[0.3cm]
+
+        \caption{Confronto tra traiettorie per le missioni T1}
+
+        \vspace{1.1cm}
+
+        \setcounter{subfigure}{0}
+
+            \subfloat[Percorso 1 - Missione T2-A]{%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'A')_Percorso_1.pdf}%
+                }\hfill
+        \subfloat[Percorso 1 - Missione T2-B]{%
+                \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'B')_Percorso_1.pdf}%
                 }\\
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
         \label{fig:trajectories_T1}
                 
     \end{figure}
@@ -967,23 +871,21 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
 
         \centering
 
-        \subfloat[Percorso 1 - Missione T2-A]{%
-                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'A')_Percorso_1.pdf}%
-                }\hfill
-        \subfloat[Percorso 1 - Missione T2-B]{%
-                \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'B')_Percorso_1.pdf}%
-                }\\
+        \setcounter{subfigure}{2}
+
         \subfloat[Percorso 1 - Missione T2-C]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'C')_Percorso_1.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'C')_Percorso_1.pdf}%
                 }\hfill
             \subfloat[Percorso 1 - Missione T2-D]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'D')_Percorso_1.pdf}%
-                }\\
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T2', 'D')_Percorso_1.pdf}%
+                }\\[0.3cm]
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
+        \caption{Confronto tra traiettorie per le missioni T2}
         \label{fig:trajectories_T2}
                 
     \end{figure}
+
+    \vspace{-0.7cm}
 
     \begin{figure}[!htb]
 
@@ -994,15 +896,15 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
                 }\hfill
         \subfloat[Percorso 1 - Missione T3-B]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'B')_Percorso_1.pdf}%
-                }\\
+                }\\[0.5cm]
         \subfloat[Percorso 1 - Missione T3-C]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'C')_Percorso_1.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'C')_Percorso_1.pdf}%
                 }\hfill
             \subfloat[Percorso 1 - Missione T3-D]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'D')_Percorso_1.pdf}%
-                }\\
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T3', 'D')_Percorso_1.pdf}%
+                }\\[0.3cm]
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
+        \caption{Confronto tra traiettorie per le missioni T3}
         \label{fig:trajectories_T3}
                 
     \end{figure}
@@ -1016,16 +918,32 @@ Al di là di queste considerazioni generali, per valutare al meglio le prestazio
                 }\hfill
         \subfloat[Percorso 1 - Missione T4-B]{%
                 \includegraphics[width=0.50\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'B')_Percorso_1.pdf}%
-                }\\
+                }\\[0.5cm]
         \subfloat[Percorso 1 - Missione T4-C]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'C')_Percorso_1.pdf}%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'C')_Percorso_1.pdf}%
                 }\hfill
             \subfloat[Percorso 1 - Missione T4-D]{%
-                \includegraphics[width=0.49\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'D')_Percorso_1.pdf}%
-                }\\
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Traiettorie/Confronto_traiettorie_M('T4', 'D')_Percorso_1.pdf}%
+                }\\[0.3cm]
 
-        \caption{Confronto tra traiettoria reale e traiettoria stimata}
+        \caption{Confronto tra traiettorie per le missioni T4}
         \label{fig:trajectories_T4}
+                
+    \end{figure}
+
+        \begin{figure}[!htb]
+
+        \centering
+
+        \subfloat[Percorso 4 - Missione 5-10C]{%
+                \includegraphics[width=0.5\linewidth]{./images/Risultati/Evoluzione_errore/Evoluzione_errore_aggiornamenti_M('5', '10C')_Percorso_4.pdf}%
+                }\hfill
+        \subfloat[Percorso 1 - Missione T4-C]{%
+                \includegraphics[width=0.50\linewidth]{./images/Risultati/Evoluzione_errore/Evoluzione_errore_aggiornamenti_M('T4', 'C')_Percorso_1.pdf}%
+                }\\[0.3cm]
+
+        \caption{Evoluzione dell'errore per missioni critiche}
+        \label{fig:error_evolution}
                 
     \end{figure}
 

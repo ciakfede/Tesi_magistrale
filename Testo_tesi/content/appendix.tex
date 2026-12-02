@@ -1,6 +1,6 @@
 % appendix
 
-\chapter{Appendice}
+\chapter{Appendice A}
 \label{sec:appendix_data}
 
 
@@ -236,7 +236,7 @@
          & 15 & C \\* \cline{2-3}
          & 16 & B \\ \hline
 
-        \multirow{16}{*}{3} & 1 & C \\* \cline{2-3}
+        \multirow{10}{*}{3} & 1 & C \\* \cline{2-3}
          & 2 & D \\* \cline{2-3}
          & 3 & E \\* \cline{2-3}
          & 4 & F \\* \cline{2-3}
@@ -246,7 +246,7 @@
          & 8 & B \\* \cline{2-3}
          & 9 & B \\* \cline{2-3}
          & 10 & A \\* \cline{2-3}
-         & 11 & H \\* \cline{2-3}
+        \multirow{6}{*}{} & 11 & H \\* \cline{2-3}
          & 12 & G \\* \cline{2-3}
          & 13 & F \\* \cline{2-3}
          & 14 & E \\* \cline{2-3}
@@ -310,6 +310,8 @@
     \end{xltabular}
 \endgroup
 
+\newpage
+
 \begingroup
     \footnotesize
     \keepXColumns
@@ -318,8 +320,6 @@
 
         \caption{Missioni utilizzate per validazione}
         \label{tab:matrice_configurazioni_validazione} \\
-        \hline
-        \textbf{Traiettoria} & \textbf{Scenario ambientale} & \textbf{Scenario operativo} \\
         \hline
         \endfirsthead
 
@@ -334,6 +334,23 @@
 
         \hline \endlastfoot
 
+        % ---------- Sottoblocco 1: processo di addestramento ----------
+        \rowcolor{gray!15} \multicolumn{3}{|c|}{\textbf{\textit{Processo di addestramento}}} \\* \hline
+        \textbf{Traiettoria} & \textbf{Scenario ambientale} & \textbf{Scenario operativo} \\* \hline
+        0 & 2 & Non definibile \\ \hline
+        1 & 8 & H \\ \hline
+        2 & 11 & G \\ \hline
+        3 & 16 & C \\ \hline
+        4 & 12 & H \\ \hline
+        5 & 5 & A \\ \hline
+
+        % ---------- Spazio bianco tra i due sottoblocchi ----------
+        \multicolumn{3}{c}{\rule{0pt}{3ex}} \\*
+
+        % ---------- Sottoblocco 2: processo di valutazione risultati ----------
+        \hline
+        \rowcolor{gray!15} \multicolumn{3}{|c|}{\textbf{\textit{Processo di valutazione risultati}}} \\* \hline
+        \textbf{Traiettoria} & \textbf{Scenario ambientale} & \textbf{Scenario operativo} \\* \hline
         0 & 4 & Non definibile \\ \hline
         1 & 1 & A \\ \hline
         2 & 15 & C \\ \hline
