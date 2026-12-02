@@ -1158,16 +1158,16 @@ class PostProcessing:
 
         self.legend_font = {'family': 'serif',
                             'weight': 'bold',
-                            'size': 16}
-        self.tick_size = 16
-        self.value_size = 14
+                            'size': 17}
+        self.tick_size = 18
+        self.value_size = 18
 
         # Dizionario per le Etichette degli Assi (X e Y)
         self.axis_font = {
             'family': 'serif',      # Simula il font serif di Latin Modern usato all'interno del template Latex per la tesi
             'color': 'black',       # Testo nero ad alto contrasto per la massima leggibilità
             'weight': 'bold',     # Peso normale per le etichette descrittive
-            'size': 16,             # Dimensione leggibile ma subordinata al titolo
+            'size': 18,             # Dimensione leggibile ma subordinata al titolo
             'style': 'normal'
         }
 
@@ -3025,7 +3025,7 @@ class PostProcessing:
 
                     # Si definiscono i parametri associati all'asse
                     ax.set_xticks(range(len(versions)))
-                    ax.set_xticklabels([f"v{version}" for version in versions], rotation=45,
+                    ax.set_xticklabels([f"v{version}" for version in versions], rotation=0,
                                        fontdict=self.axis_font)
                     ax.set_ylabel(f"{metric} [m]", fontdict=self.axis_font)
                     #ax.set_title(fig_title, fontdict=self.title_font, pad=10)
@@ -3190,7 +3190,7 @@ class PostProcessing:
                     ax.set_xlim(-0.6, len(samples) - 0.4)
                     ax.set_xticks(range(len(versions)))
                     ax.set_xticklabels([f"v{version}" for version in versions],
-                                       fontdict=self.axis_font, rotation=45)
+                                       fontdict=self.axis_font, rotation=0)
                     ax.set_ylabel(f"{metric} [m]" + (" (scala logaritmica)" if use_log else ""),
                                   fontdict=self.axis_font)
                     #ax.set_title(f"{axis_title} per singola missione {title_suffix}", fontdict=self.title_font, pad=10)
@@ -3421,7 +3421,7 @@ class PostProcessing:
                     ax.set_xticks(range(len(versions)))
                     ax.set_xticklabels(
                         [f"v{version}" for version in versions],
-                        fontdict=self.axis_font, rotation=45)
+                        fontdict=self.axis_font, rotation=0)
                     ax.set_ylabel(f"{metric} [m]" + (" (scala logaritmica)" if use_log else ""),
                                   fontdict=self.axis_font)
                     #ax.set_title(f"Range di {axis_title} {title_suffix}", fontdict=self.title_font, pad=10)
